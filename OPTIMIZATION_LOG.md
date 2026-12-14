@@ -437,6 +437,23 @@
 
 ---
 
+## 步骤 23：修复导航栏米黄色带 + 返场车轮错位
+
+- **用户指令**：①下滑后含 Build / Cases /「重看开场」的导航栏颜色与纯白页面不融入，且有方框感；②开场结束下滑进案例后再上滑返场，车轮轮播位置与动画结束时不一样（用户截图佐证）。
+- **问题 1 根因（导航栏）**：`.merged-page .avi-nav` 用 `background:rgba(243,242,238,.9)`（米黄）+ `border-bottom:1px solid rgba(220,218,211,.75)`，页面是纯白 `#fff`，于是整条米黄色带横贯页面、底边一条实线切割；`.intro-replay` 另有 `1px dashed` 虚线下划线，叠加成「方方框框」。实测 navBg=`rgba(243,242,238,.9)` vs bodyBg=`rgb(255,255,255)`。
+  - **修复**：背景改 `rgba(255,255,255,.86)`（与页面同色，保留 blur 分层）；`border-bottom:0`，改用 `::after` 渐隐发丝线（两端透明、中间 `rgba(17,17,16,.07)`），静止时完全融入、滚动压内容时仍可分层；`.intro-replay` 去掉虚线框，改纯文字 + 悬停变深。`.avi-nav` 是 `position:sticky`，本身建立定位上下文，`::after` 正常定位。
+- **问题 2 根因（返场车轮错位）**：关键证据是卡片 `centerY`——开场结束时 16 张卡全部 `centerY=480`（视口垂直中心），返场后散成 `-198 ~ 1698`。排查发现 CSS 变量完全一致（tilt/roll 均 0、pox=66%、persp=450），但 `stageDisplay` 从 `grid` 变成 `block`。
+  - `.reel-stage` 原始是 `display:grid; place-items:center` 让 ring（`width:0;height:0`）居中；而 `hero-mode / hero-returning` 用 `display:block!important` 覆盖 `intro-done` 的 `display:none` 时，把 grid 居中一并破坏 → ring 原点从舞台中心 (720,480) 掉到左上角 (0,0)，整个环被甩出视口，表现为「倾斜对角线」。
+  - **修复**：`hero-mode / hero-returning` 下的 `.reel-stage` 单独恢复为 `display:grid!important; place-items:center`；`.reel-chrome` / `.reel-skip` 仍用 `display:block!important`。
+- **验证（CDP 禁缓存）**：
+  - 桌面 1440×960：开场结束 `centerY=480~480 spread=0`；**暴力往返 5 次**每次 `display=grid placeItems=center tilt=0 roll=0 pox=66% centerY=480~480 spread=0`，完全稳定。
+  - 手机 390×844：开场 `565~566`、返场 `565~566`（spread=1 为亚像素舍入），一致；无横向溢出（scrollW=innerW=390）。
+  - 导航栏：正文态 `bg=rgba(255,255,255,.86)`、`border-bottom=0px none`；返场态 `visibility:hidden opacity:0` 正确隐藏。截图确认米黄色带与方框感消失。
+- **上线**：commit `db4fcf1`（仅改 `merged.css`，+29/-9）。push 遇 HTTP2 framing 错误 + 代理 `CONNECT tunnel failed, response 502`（curl 正常、git 隧道失败，直连不通），**间隔重试后成功**（`7e58ffc..db4fcf1`）。线上校验：返场 stage 为 `display:grid!important;place-items:center`、导航 `rgba(255,255,255,.86)`、`avi-nav::after` 存在、旧米黄底与虚线框均已消失，homepage/merged.css 均 200。
+- **经验**：①`display:none → block` 覆盖时必须还原元素原本的 display（grid/flex 的居中/对齐会一并丢失），这是「返场后位置不同」的典型陷阱；②判断 3D 错位先比对卡片的 `centerY` / `getBoundingClientRect`，比只看 CSS 变量更快定位；③git push 遇 HTTP2 framing 错误用 `git -c http.version=HTTP/1.1` 降级，代理 502 则间隔重试。
+
+---
+
 ## 当前状态
 
 - 阶段：**首页已合并为单页版，开场到正文是非线性无缝转场；Build 区已精简**。向下滑 / 卡片 / Skip 都会让横向车轮加速拉远、开场标题先退场、正文随后淡入，最后才收起开场层；没有硬切和双标题闪回。横向卡片车轮持续缓慢自转，每张卡定位到具体案例/区块。与开场重复的 Hero / brief / 图片 case 卡已删除；正文从 WORKED WITH + 数据 + 履历开始，Learn / Cases / Contact 仍在同一页（Brand 区块已按用户要求移除）。视觉统一为白底极简 + 蓝/红强调线。
