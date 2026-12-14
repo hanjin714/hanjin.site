@@ -405,6 +405,38 @@
 
 ---
 
+## 步骤 21：上线 hanjin.site（GitHub Pages）+ 全站换真人头像
+
+- **用户指令**：结合现有 hanjin.site 仓库迭代上线（GitHub Pages 页部署）；全站统一替换歪头 AI 头像为用户给的真人正脸照（可裁切）；"以当前这个为准"确认以 v2 单页版为线上首页。
+- **基准判定**：v2 单页版（用户所有具体迭代指令——换头像/加飞书素材/合成一个站——都指向 v2，且歪头 AI 图只在 v2 里）。线上旧电影感版留 git 历史可回滚。
+- **头像**：新照 1769×1542 → PIL 裁 1020×1020 居中 → 800×800 `assets/avatar.jpg`（全站所有引用都指向这一个文件，FAB/车轮卡/案例页/JSON-LD 自动全换）；og-cover.jpg 用 New 照重做（1200×630 左文右图）。旧 AI 图备份 `assets/_backup_ai_avatar/`。
+- **迁移**：v2 顶层文件提根覆盖 index.html；`v2/assets/` 合并进根 `assets/`（fonts/speaking 无同名冲突，38 个引用零断链）；旧版首页+配套 css/js 备份到 `_legacy-cinematic/`（本地，未推）。
+- **.gitignore**：排除 v2/ output/ _legacy-cinematic/ assets/live-whitepaper/(49MB) assets/_backup_ai_avatar/ assets/generated/ .DS_Store。
+- **上线**：84 文件暂存零大文件 → commit `ca304d4` → `git push origin main`（成功，23ae409..ca304d4）。
+- **线上验证**：hanjin.site HTTP 200、标题=v2、10 案例、avatar.jpg/og-cover.jpg/live-*.webp/merged.js/reel.js 全 200；CDP（本地根路径）零断图、无溢出、FAB 头像 800px 真人照。GitHub Pages 构建有约 30s 延迟，首次检查旧版属正常。
+- **经验**：GitHub Pages push 后需等约 30s 构建再验；线上头像/资源全指向单一 `assets/avatar.jpg`，换一张文件即可全站生效。
+
+---
+
+## 步骤 22：图片去重 + 剩余 AI 头像清除 + RPA 补全 + 多设备 UI 终检
+
+- **用户指令**：尽可能不要让重复种类图片反复出现；最后一次检查手机访问、UI、不同设备适配；核对 RPA 能力有无遗漏；最后总检查。
+- **图片去重**：审计主站 `index.html` 与 `reel.js` 图片引用。保留 `avatar.jpg`（真人本人，是品牌锚点，车轮/案例/JSON-LD 共用一张属正常），把 Reel 车轮里与正文重复的三张换掉：
+  - `pet-grooming.webp` → `store-kitten.webp`（门店日常）
+  - `work-beilun.webp` → `store-catwall-2.webp`（门店实拍，外链官网）
+  - `speaking/talk-05.webp` → `speaking/talk-04.webp`（现场分享）
+  - 一张车轮卡 `hero-store.webp` target 指向 `#case-pet-live`（AI 团播）。去重后正文与车轮不再撞图。
+- **剩余 AI 头像清除**：复查发现除步骤 21 已换的 `avatar.jpg`/`og-cover.jpg` 外，仍有三张歪头 AI 图——`exec-portrait.webp`（车轮「出镜主讲」+案例页）、`hero-portrait.webp` / `door-portrait.png`（`index-editorial.html` 旧杂志首页）。全部用用户真人照按各自尺寸重裁替换，旧图备份 `assets/_backup_ai_avatar/`（gitignore 不推线上）。至此全站五张肖像零 AI 歪头图。
+- **RPA 能力补全**：复提取 `/Users/hanjin/Downloads/韩金简历 2.pdf`，逐条比对网站。已覆盖：影刀 RPA、AI 客服 RPA（300+ 条/日、省 1 人）、门店补货 RPA、飞书多维表格/审批/自建应用、Agent + Python + RPA。发现遗漏「内部 PRA/RPA 机器工作流自动化，替其他部门解决重复劳动、提高效率」，补入 `index.html` stack 卡「自动化与开发」：`替其他部门搭机器工作流，解决重复劳动`，并加标签「内部办公自动化」。
+- **多设备 UI 终检**：CDP `Emulation.setDeviceMetricsOverride` 模拟 mobile 390×844@3 / tablet 768×1024@2 / desktop 1440×960@1，禁用缓存。三端均 `scrollWidth==innerWidth`（无横向溢出）、`brokenImages=[]`、10 案例齐全、图集列数 mobile 2 / tablet 4 / desktop 4。截图发现并修复三处手机端竖排/挤压：
+  1. logo 墙被挤成 2 列文字竖断 → `@media(max-width:640px)` 改 `.avi-logos{grid-template-columns:1fr}` + `.avi-logo{white-space:nowrap}` 横排。
+  2. CASE 09 正文竖排（`.case-fold-body` 手机仍是 64px/220px 双列，`.cf-story` 宽 64px、`dd` 宽≈0）→ 手机端 `.case-fold-body{display:block}`、`.cf-story>div{display:flex}`、`.cf-story dd{flex:1 1 auto;min-width:0}`。复测 `.cf-story` 宽 314px、`dd` 宽 254px、高度从 1899px 降到 120px。
+  3. CASE 04/05/06/07 标题竖排（480px 下 h3 仍在 grid-column:1 的 64px 列）→ 显式定位 `.cf-num{1/1}`、`.cf-open{3/1}`、`.case-fold summary h3{grid-column:2;grid-row:1;font-size:17px}`。复测 h3 宽 208px。
+- **收尾**：JS 语法与本地服务全资源 200 复核通过；停止本地服务 `WyzR0u` 与 CDP 浏览器 `lRE82Q` 两个临时进程。本轮改动（reel.js / index.html / merged.css / 三张头像 / 本日志）待 commit + push 同步线上。
+- **待办（外部依赖）**：4 个案例页 `case-ai-recruiting.html` / `case-laide-ai.html` / `case-lead-routing.html` / `case-replenishment.html` 仍缺自身现场照，需用户提供本人出镜素材；二维码 `wechat-qr.webp` 已生成未入页面（避免首页二维码太抢，用户需要可加 contact 区）。
+
+---
+
 ## 当前状态
 
 - 阶段：**首页已合并为单页版，开场到正文是非线性无缝转场；Build 区已精简**。向下滑 / 卡片 / Skip 都会让横向车轮加速拉远、开场标题先退场、正文随后淡入，最后才收起开场层；没有硬切和双标题闪回。横向卡片车轮持续缓慢自转，每张卡定位到具体案例/区块。与开场重复的 Hero / brief / 图片 case 卡已删除；正文从 WORKED WITH + 数据 + 履历开始，Learn / Cases / Contact 仍在同一页（Brand 区块已按用户要求移除）。视觉统一为白底极简 + 蓝/红强调线。
