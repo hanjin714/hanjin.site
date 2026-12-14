@@ -1,0 +1,220 @@
+/* ============================================================
+   AVI-STYLE BUILD PAGE · 忠实复刻 avivashishta.com/projects
+   圆角天空 Hero + 大衬线标题 + 填空 brief 交互 + logo 墙 + 线性动画
+   内容替换为韩金 HAN JIN；字体全开源本地化
+   ============================================================ */
+:root{
+  --avi-bg:#f3f2ee;          /* 参考站浅灰纸底 */
+  --avi-paper:#ffffff;
+  --avi-ink:#111110;
+  --avi-soft:#6b6a65;
+  --avi-line:#dcdad3;
+  --avi-blue:#2f55ff;        /* 参考站 world 高亮蓝 */
+  --avi-blue-ink:#1e3fd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body.avi-page{
+  background:var(--avi-bg);color:var(--avi-ink);
+  font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;padding:0 22px;
+}
+body.avi-page ::selection{background:var(--avi-blue);color:#fff}
+body.avi-page a{color:inherit;text-decoration:none}
+
+/* 胶片颗粒（参考站同款质感） */
+.avi-grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:900;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:aviGrain 8s steps(8) infinite}
+@keyframes aviGrain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+
+/* ---------- 顶栏 ---------- */
+.avi-nav{
+  max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:20px 6px 18px;font-size:15px;
+}
+.avi-nav .avi-nav-l,.avi-nav .avi-nav-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.avi-nav a{font-family:var(--display-en);font-size:17px;letter-spacing:-.01em}
+.avi-nav .avi-wordmark{font-weight:700;font-size:20px}
+.avi-nav .avi-slash{color:var(--avi-line)}
+.avi-nav a.avi-on{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.avi-nav a:not(.avi-on){color:var(--avi-soft)}
+.avi-nav a:hover{color:var(--avi-ink)}
+.avi-nav .avi-nav-r{font-family:var(--sans);font-size:14px}
+
+/* ---------- 圆角天空 Hero ---------- */
+.avi-hero{
+  position:relative;max-width:1400px;margin:0 auto;min-height:600px;
+  border-radius:24px;overflow:hidden;
+  background:var(--avi-blue) url("./assets/avi-sky.webp") center/cover no-repeat;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center;gap:clamp(24px,4vw,64px);
+  padding:clamp(36px,5vw,72px);color:#0e0d0b;
+}
+.avi-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.12));pointer-events:none}
+.avi-hero-l,.avi-hero-r{position:relative;z-index:1}
+.avi-kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#1a1815}
+.avi-hero h1{
+  /* 中文走 Noto Serif SC 衬线（Playfair 无中文字形），英文/数字走 Playfair Display */
+  font-family:var(--display-en),"Noto Serif SC",Georgia,serif;
+  font-weight:600;letter-spacing:-.045em;line-height:1.06;
+  font-size:clamp(48px,5.4vw,84px);margin:22px 0 20px;max-width:12ch;
+}
+.avi-hero h1 .avi-ul{position:relative;white-space:nowrap}
+.avi-hero h1 .avi-ul::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:var(--avi-blue);border-radius:2px}
+.avi-hero h1 em{font-style:normal;font-family:var(--serif);font-size:.86em;letter-spacing:-.02em}
+.avi-hero-sub{font-size:14px;line-height:1.65;color:#2a2825;max-width:46ch}
+
+/* ---------- 填空 brief 交互卡（核心交互） ---------- */
+.avi-brief{
+  background:var(--avi-paper);border-radius:20px;padding:clamp(22px,2.4vw,34px);
+  box-shadow:0 24px 70px -30px rgba(20,20,40,.5),0 2px 10px rgba(20,20,40,.08);
+  max-width:520px;margin-left:auto;width:100%;
+}
+.avi-brief .avi-kicker{color:var(--avi-soft);font-size:10px}
+.avi-brief-line{
+  font-family:var(--display-en);font-size:clamp(20px,2vw,30px);line-height:1.5;
+  letter-spacing:-.02em;margin:18px 0 26px;
+}
+.avi-blank{
+  display:inline-block;border:0;border-bottom:1.5px solid var(--avi-ink);outline:0;
+  font:inherit;color:var(--avi-ink);background:transparent;padding:2px 0;
+  min-width:6ch;width:var(--w,14ch);transition:border-color .3s linear,width .25s linear;
+}
+.avi-blank::placeholder{color:#b6b4ad;opacity:1}
+.avi-blank:focus{border-bottom-color:var(--avi-blue)}
+.avi-when{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:.72em}
+.avi-when .avi-slash{color:#c9c7c0;padding:0 3px}
+.avi-when button{
+  border:0;background:transparent;font:inherit;color:#9d9b95;cursor:pointer;
+  padding:2px 6px;border-radius:5px;transition:background .2s linear,color .2s linear;
+}
+.avi-when button[aria-checked="true"]{background:var(--avi-blue);color:#fff}
+.avi-when button:hover:not([aria-checked="true"]){color:var(--avi-ink);background:#f0efea}
+.avi-brief-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #efeee9;padding-top:18px}
+.avi-brief-foot .avi-kicker{font-size:9px;letter-spacing:.08em;color:#9b9992}
+.avi-brief-actions{display:flex;align-items:center;gap:8px}
+.avi-ai-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--avi-line);
+  display:grid;place-items:center;background:#fff;transition:transform .25s linear,border-color .25s linear;
+}
+.avi-ai-btn:hover{transform:translateY(-3px);border-color:var(--avi-ink)}
+.avi-ai-btn svg{width:18px;height:18px}
+.avi-send{
+  display:inline-flex;align-items:center;gap:8px;background:#111110;color:#fff!important;
+  -webkit-text-fill-color:#fff;border:0;border-radius:999px;padding:11px 18px;
+  font-family:"Inter","Noto Sans SC",sans-serif;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;
+  transition:transform .25s linear,background .25s linear;
+}
+.avi-send:hover{background:var(--avi-blue);transform:translateY(-2px)}
+.avi-send .avi-count{background:rgba(255,255,255,.22);border-radius:999px;padding:0 7px;font-size:11px}
+
+/* ---------- WORKED AT logo 墙 ---------- */
+.avi-worked{max-width:1400px;margin:0 auto;padding:clamp(48px,6vw,84px) 6px 30px}
+.avi-worked .avi-kicker{color:var(--avi-soft);margin-bottom:24px}
+.avi-logos{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--avi-line);border-bottom:1px solid var(--avi-line)}
+.avi-logo{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:118px;padding:22px;border-right:1px solid var(--avi-line);
+  font-family:var(--display-en);font-size:clamp(20px,2.4vw,34px);font-weight:600;letter-spacing:-.03em;
+}
+.avi-logo:last-child{border-right:0}
+.avi-logo .avi-logo-mark{width:34px;height:34px;flex:0 0 34px}
+.avi-badge{position:absolute;top:16px;right:16px;font-family:var(--mono);font-size:8px;font-weight:600;
+  background:var(--avi-blue);color:#fff;padding:3px 6px;border-radius:4px;letter-spacing:.06em}
+
+/* ---------- 统计数字（滚动计数） ---------- */
+.avi-stats{max-width:1400px;margin:0 auto;padding:24px 6px clamp(48px,6vw,80px);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-bottom:1px solid var(--avi-line)}
+.avi-stat b{font-family:var(--display-en);font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-.04em;display:block;line-height:1}
+.avi-stat span{display:block;font-size:12.5px;color:var(--avi-soft);margin-top:10px;max-width:22ch}
+
+/* ---------- 通用区块 ---------- */
+.avi-sec{max-width:1400px;margin:0 auto;padding:clamp(60px,8vw,120px) 6px}
+.avi-sec-h{font-family:var(--display-en);font-size:clamp(34px,4.5vw,60px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-bottom:8px}
+.avi-sec-note{font-size:14px;color:var(--avi-soft);max-width:60ch;margin-bottom:48px}
+
+/* 履历行（shippped at startups） */
+.avi-job{display:grid;grid-template-columns:180px minmax(0,1fr);gap:30px;padding:34px 0;border-top:1px solid var(--avi-line)}
+.avi-job:last-child{border-bottom:1px solid var(--avi-line)}
+.avi-job-meta{font-family:var(--mono);font-size:11px;color:var(--avi-soft);line-height:1.8}
+.avi-job-meta b{display:block;font-family:var(--display-en);font-size:22px;color:var(--avi-ink);letter-spacing:-.02em;margin-top:6px}
+.avi-job-body h3{font-family:var(--display-en);font-size:clamp(24px,3vw,38px);font-weight:500;letter-spacing:-.03em;margin-bottom:12px}
+.avi-job-body p{font-size:15px;color:var(--avi-soft);max-width:60ch;line-height:1.7}
+.avi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.avi-chip{font-family:var(--mono);font-size:11px;color:var(--avi-soft);border:1px solid var(--avi-line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.5)}
+.avi-job-stat{display:flex;gap:34px;margin-top:22px}
+.avi-job-stat div b{font-family:var(--display-en);font-size:28px;font-weight:500;display:block;letter-spacing:-.03em}
+.avi-job-stat div span{font-size:11px;color:var(--avi-soft)}
+
+/* 项目卡（built myself / client work） */
+.avi-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.avi-card{
+  border:1px solid var(--avi-line);border-radius:18px;overflow:hidden;background:var(--avi-paper);
+  display:flex;flex-direction:column;transition:transform .35s linear,box-shadow .35s linear,border-color .35s linear;
+}
+.avi-card:hover{transform:translateY(-5px);box-shadow:0 22px 48px -28px rgba(20,20,40,.4);border-color:#bfbdb5}
+.avi-card-shot{aspect-ratio:16/9;overflow:hidden;background:#e7e5df;position:relative}
+.avi-card-shot img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s linear}
+.avi-card:hover .avi-card-shot img{transform:scale(1.04)}
+.avi-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.avi-card-top{font-family:var(--mono);font-size:10px;color:var(--avi-soft);letter-spacing:.08em;display:flex;justify-content:space-between}
+.avi-card h3{font-family:var(--display-en);font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.03em}
+.avi-card p{font-size:14px;color:var(--avi-soft);line-height:1.65;flex:1}
+.avi-card-links{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:500}
+.avi-card-links a{border-bottom:1px solid var(--avi-ink);padding-bottom:2px;transition:color .25s linear,border-color .25s linear}
+.avi-card-links a:hover{color:var(--avi-blue);border-color:var(--avi-blue)}
+
+/* 客户 logo 网格 */
+.avi-client-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.avi-client{aspect-ratio:16/10;border:1px solid var(--avi-line);border-radius:14px;display:grid;place-items:center;
+  font-family:var(--display-en);font-size:clamp(15px,1.7vw,22px);font-weight:500;letter-spacing:-.02em;
+  background:var(--avi-paper);transition:transform .3s linear,background .3s linear}
+.avi-client:hover{transform:translateY(-4px);background:#fff}
+
+/* 实验/文章列表 */
+.avi-list{border-top:1px solid var(--avi-line)}
+.avi-list a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid var(--avi-line);
+  font-family:var(--display-en);font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;transition:padding .3s linear,color .3s linear}
+.avi-list a:hover{padding-left:16px;color:var(--avi-blue)}
+.avi-list a span{font-family:var(--mono);font-size:16px}
+
+/* 结尾 CTA */
+.avi-end{max-width:1400px;margin:0 auto;padding:clamp(70px,10vw,150px) 6px clamp(60px,8vw,110px);text-align:center}
+.avi-end h2{font-family:var(--display-en);font-size:clamp(40px,7vw,96px);font-weight:500;letter-spacing:-.05em;line-height:1.02}
+.avi-end a{display:inline-flex;align-items:center;gap:8px;margin-top:30px;font-size:16px;border-bottom:1.5px solid var(--avi-ink);padding-bottom:5px;transition:color .25s linear,border-color .25s linear}
+.avi-end a:hover{color:var(--avi-blue);border-color:var(--avi-blue)}
+.avi-foot{max-width:1400px;margin:0 auto;padding:24px 6px 50px;border-top:1px solid var(--avi-line);
+  display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:10px;color:var(--avi-soft);letter-spacing:.08em}
+
+/* ---------- 线性动画流程：交错淡入（linear timing） ---------- */
+.avi-rise{opacity:0;transform:translateY(26px);transition:opacity .85s linear,transform .85s linear;
+  transition-delay:calc(var(--i,0) * .07s)}
+.avi-rise.avi-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .avi-rise{opacity:1!important;transform:none!important;transition:none!important}
+  .avi-grain{animation:none}
+}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1000px){
+  .avi-hero{grid-template-columns:1fr;gap:38px}
+  .avi-brief{margin:0 auto}
+  .avi-logos{grid-template-columns:repeat(2,1fr)}
+  .avi-logo:nth-child(2){border-right:0}
+  .avi-logo:nth-child(-n+2){border-bottom:1px solid var(--avi-line)}
+  .avi-stats{grid-template-columns:repeat(2,1fr)}
+  .avi-client-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  body.avi-page{padding:0 14px}
+  .avi-nav{flex-direction:column;align-items:flex-start;gap:10px}
+  .avi-nav .avi-nav-l,.avi-nav .avi-nav-r{gap:10px}
+  .avi-hero{border-radius:18px;padding:28px 22px;min-height:0}
+  .avi-hero h1{font-size:clamp(42px,12vw,64px);max-width:none}
+  .avi-brief-line{font-size:20px}
+  .avi-cards{grid-template-columns:1fr}
+  .avi-job{grid-template-columns:1fr;gap:16px}
+  .avi-client-grid{grid-template-columns:repeat(2,1fr)}
+  .avi-foot{flex-direction:column;text-align:center}
+}

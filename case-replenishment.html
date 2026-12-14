@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>门店补货流程工程化与 T+2 订货 · 韩金案例</title>
+  <meta name="description" content="韩金组合 Python 与 RPA，打通门店数据获取、订货表生成、T+2 订货与日报采集，并通过新旧策略对照持续校准补货规则。">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://hanjin.site/case-replenishment.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hanjin.site/case-replenishment.html">
+  <meta property="og:title" content="门店补货流程工程化与 T+2 订货 · 韩金案例">
+  <meta property="og:description" content="把取数、订货表、T+2 订货、日报采集与新旧策略对照连成可复用的工程流程。">
+  <meta property="og:image" content="https://hanjin.site/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韩金 HAN JIN — 门店补货流程工程化案例">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="门店补货流程工程化与 T+2 订货 · 韩金案例">
+  <meta name="twitter:description" content="Python、RPA、订货表与新旧策略对照，让依赖经验的补货变成可复用流程。">
+  <meta name="twitter:image" content="https://hanjin.site/assets/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "让补货从个人经验，变成可校准的流程",
+    "description": "韩金组合 Python 与 RPA，推动门店数据获取、订货表生成、T+2 订货、日报采集和新旧策略对照。",
+    "url": "https://hanjin.site/case-replenishment.html",
+    "image": "https://hanjin.site/assets/og-cover.jpg",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Person", "name": "韩金", "url": "https://hanjin.site/" },
+    "about": ["门店补货", "T+2 订货", "Python", "RPA", "策略对照", "日报采集"]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161512'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23d4432f' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/NotoSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/NotoSansSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./case.css">
+  <link rel="stylesheet" href="./case-hero.css">
+  <link rel="stylesheet" href="./fab-avatar.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#case-main">跳到案例正文</a>
+  <header class="case-topbar">
+    <a class="case-brand" href="./index.html" aria-label="返回韩金作品集">HAN&nbsp;JIN<span>FDE · CASE 08</span></a>
+    <a class="case-back" href="./index.html#proj-08">← 返回项目集合</a>
+  </header>
+
+  <!-- 悬浮外链按钮：企业随时可展开身份卡与外部链接（与主站同款玻璃镜片） -->
+  <div class="fab" id="fab">
+    <div class="fab-links" id="fabLinks">
+      <div class="fab-face" aria-hidden="true">
+        <img src="./assets/avatar.jpg" alt="" width="480" height="480">
+        <span class="fab-face-txt"><b>韩金 HAN JIN</b><small>FDE · 企业 AI 转型顾问</small></span>
+      </div>
+      <a href="./index.html#projects"><span class="ico">↘</span>代表项目</a>
+      <a href="./index.html#public-work"><span class="ico">↘</span>公开作品</a>
+      <a href="./brands.html"><span class="ico">↘</span>合作实录 · 品牌与项目</a>
+      <a href="https://www.beilunjuzhen.cn" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span>悖论矩阵 · 企业 AI 官网</a>
+      <a href="https://github.com/hanjin714" target="_blank" rel="noopener noreferrer"><span class="ico">G</span>GitHub · 公开代码</a>
+      <a href="https://m.zhipin.com/mpa/v3/html/resume/portfolio?id=.hPL-D" target="_blank" rel="noopener noreferrer"><span class="ico">B</span>BOSS 直聘 · 在线简历</a>
+      <a href="mailto:han714jin@gmail.com"><span class="ico">✉</span>邮箱联系</a>
+    </div>
+    <button class="fab-btn" id="fabBtn" aria-label="展开 LINKS 外部链接" aria-expanded="false" aria-controls="fabLinks">
+      <img class="fab-avatar" src="./assets/avatar.jpg" alt="" width="44" height="44" aria-hidden="true">
+      <span class="fab-plus"></span><span class="fab-txt">LINKS</span>
+    </button>
+  </div>
+
+  <main id="case-main" tabindex="-1">
+    <article class="case-article">
+      <header class="case-hero">
+        <div class="case-kicker"><span>CASE STUDY 08</span><span>中天新地时期 · 门店补货工程化</span></div>
+        <h1>让补货从个人经验，<br>变成<span>可校准的流程。</span></h1>
+        <p class="case-lead">组合 Python 与 RPA，把数据获取、订货表生成、T+2 订货和日报采集连接起来，再通过新旧策略对照持续调整规则。目标不是简单自动填表，而是让门店补货成为可复用、可观察、可迭代的经营流程。</p>
+        <dl class="case-facts">
+          <div><dt>我的角色</dt><dd>流程推动 / 自动化实现</dd></div>
+          <div><dt>负责环节</dt><dd>Python、RPA、数据获取、订货表、T+2 订货与日报采集</dd></div>
+          <div><dt>业务场景</dt><dd>门店补货、订货执行、运营日报与策略调整</dd></div>
+          <div><dt>迭代方式</dt><dd>新旧策略对照，持续校准补货规则</dd></div>
+        </dl>
+        <figure class="case-portrait-card">
+          <div class="case-pc-frame"><img src="./assets/exec-portrait.webp" alt="韩金 HAN JIN 职业肖像 · FDE 与企业 AI 转型顾问" width="560" height="700" decoding="async"></div>
+          <figcaption><b>韩金 HAN JIN</b><span>FDE · 企业 AI 转型顾问</span><span class="case-pc-hand">现场亲手做，讲得清。</span></figcaption>
+        </figure>
+      </header>
+
+      <section class="case-metrics" aria-label="项目交付范围">
+        <div><b>T+2</b><span>订货执行节奏</span></div>
+        <div><b>Python</b><span>数据处理与表格生成</span></div>
+        <div><b>RPA</b><span>系统操作与日报采集</span></div>
+        <div><b>对照</b><span>新旧策略持续校准</span></div>
+      </section>
+      <p class="case-note">本页只陈述简历中可核验的职责与流程。现有材料没有提供缺货率、库存周转、订货准确率、人工节省时长或策略提升幅度，因此不填写这些结果数字；下文的观察指标仅作为后续验收建议，不表示已经取得对应结果。</p>
+
+      <section class="case-section" id="problem">
+        <div class="case-section-head"><span>01 / PROBLEM</span><h2>补货难的不是下单，<br>而是每一步都靠人接。</h2></div>
+        <div class="case-copy-grid">
+          <p>门店补货涉及取数、整理、生成订货表、按节奏下单和采集日报。任何一步依赖人工复制、记忆或临时判断，都会让流程难以复用，也让后续复盘缺少稳定的数据记录。</p>
+          <p>另一个问题是策略很难比较：如果新旧规则只停留在“感觉更好”，没有同期的订货与日报数据对照，就无法判断调整是否有效。自动化应当同时解决执行效率和策略迭代的问题。</p>
+        </div>
+        <div class="case-pain-grid">
+          <article><b>01</b><h3>重复取数与制表</h3><p>数据获取和订货表生成依赖人工操作，重复劳动多，也容易受到格式和步骤变化影响。</p></article>
+          <article><b>02</b><h3>订货节奏分散</h3><p>T+2 订货需要与实际业务节奏配合，单靠个人提醒和手工衔接，难以形成稳定流程。</p></article>
+          <article><b>03</b><h3>策略缺少对照</h3><p>规则调整后缺少持续的新旧比较，很难区分策略变化、门店差异和其他经营因素。</p></article>
+        </div>
+      </section>
+
+      <section class="case-section case-system" id="system">
+        <div class="case-section-head"><span>02 / SYSTEM</span><h2>把取数、订货和日报，<br>接成一条工作流。</h2></div>
+        <ol class="case-flow" aria-label="补货工程化流程">
+          <li><b>01</b><h3>获取业务数据</h3><p>通过 Python 与 RPA 连接数据获取环节，减少人工复制和多后台切换，为订货表准备输入。</p></li>
+          <li><b>02</b><h3>生成订货表</h3><p>将数据处理与表格生成串起来，让商品、数量和订货依据进入可检查、可执行的订货表。</p></li>
+          <li><b>03</b><h3>执行 T+2 订货</h3><p>围绕 T+2 订货节奏连接自动化操作，让制表结果继续进入订货执行，而不是停留在表格文件。</p></li>
+          <li><b>04</b><h3>采集日报并校准</h3><p>通过 RPA 采集日报，结合新旧策略对照观察结果，持续调整补货规则和流程。</p></li>
+        </ol>
+        <div class="case-role-grid">
+          <article class="case-role-card">
+            <span>AUTOMATION VIEW</span><h3>自动化负责</h3>
+            <ul><li>按既定路径获取数据与采集日报</li><li>处理数据并生成订货表</li><li>连接 T+2 订货中的重复系统操作</li><li>保留可比较的策略与业务记录</li></ul>
+          </article>
+          <article class="case-role-card">
+            <span>STORE VIEW</span><h3>门店保留判断</h3>
+            <ul><li>确认异常商品、数量与临时经营变化</li><li>处理缺货、新品和促销等特殊情况</li><li>结合门店实际修正补货规则</li><li>复核订货结果与日报中的异常</li></ul>
+          </article>
+        </div>
+        <figure class="case-diagram" tabindex="0" role="region" aria-label="门店补货与策略校准流程图，窄屏可横向滚动查看">
+          <figcaption>流程关系示意 · 非后台截图<span class="case-swipe">左右滑动查看完整流程 →</span></figcaption>
+          <svg viewBox="0 0 1100 430" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">从数据获取到 T+2 订货、日报采集与策略校准</title>
+            <desc id="diagram-desc">Python 与 RPA 获取业务数据并生成订货表，随后进入 T+2 订货执行；RPA 采集日报，将结果用于新旧策略对照和规则校准，再回到数据与订货环节。异常商品和临时经营变化由门店人员复核。</desc>
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b32f1d"/></marker></defs>
+            <g class="cd-box"><rect x="28" y="64" width="210" height="244" rx="18"/><text x="50" y="103" class="cd-title">数据获取</text><text x="50" y="146">Python 数据处理</text><text x="50" y="182">RPA 系统操作</text><text x="50" y="218">商品与业务输入</text><text x="50" y="254">异常需复核</text></g>
+            <path d="M248 186 H292" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box cd-accent"><rect x="302" y="64" width="210" height="244" rx="18"/><text x="324" y="103" class="cd-title">订货表生成</text><text x="324" y="146">整理商品数据</text><text x="324" y="182">计算订货输入</text><text x="324" y="218">形成可检查表格</text><text x="324" y="254">衔接执行环节</text></g>
+            <path d="M522 186 H566" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box"><rect x="576" y="64" width="210" height="244" rx="18"/><text x="598" y="103" class="cd-title">T+2 订货</text><text x="598" y="146">按订货节奏执行</text><text x="598" y="182">连接系统操作</text><text x="598" y="218">保留人工确认</text><text x="598" y="254">处理临时变化</text></g>
+            <path d="M796 186 H840" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box"><rect x="850" y="64" width="220" height="244" rx="18"/><text x="872" y="103" class="cd-title">日报与策略对照</text><text x="872" y="146">RPA 采集日报</text><text x="872" y="182">新旧策略比较</text><text x="872" y="218">持续校准规则</text><text x="872" y="254">结果回到订货</text></g>
+            <path d="M960 318 C960 382 133 382 133 318" class="cd-return" marker-end="url(#arrow)"/>
+            <text x="550" y="382" text-anchor="middle" class="cd-caption">对照结果用于下一轮规则调整；示意图不代表所有步骤均无人值守或实时同步</text>
+          </svg>
+        </figure>
+      </section>
+
+      <section class="case-section" id="delivery">
+        <div class="case-section-head"><span>03 / DELIVERY</span><h2>先让流程稳定跑通，<br>再讨论策略优化。</h2></div>
+        <div class="case-timeline">
+          <div><b>01</b><h3>拆出真实操作步骤</h3><p>把取数、制表、订货和日报采集拆成明确节点，识别哪些由 Python 处理，哪些由 RPA 连接界面操作。</p></div>
+          <div><b>02</b><h3>连接数据与执行</h3><p>让数据获取结果进入订货表，再衔接 T+2 订货，避免每个节点分别自动化、却仍靠人工搬运中间结果。</p></div>
+          <div><b>03</b><h3>把日报纳入迭代闭环</h3><p>通过 RPA 采集日报，为新旧策略对照提供业务记录，让规则调整有可观察的依据，而不是仅凭经验判断。</p></div>
+          <div><b>04</b><h3>保留异常处理空间</h3><p>门店促销、新品、缺货和临时调拨都可能超出固定规则。自动化负责重复流程，异常与特殊经营判断仍由人工复核。</p></div>
+        </div>
+      </section>
+
+      <section class="case-section case-evidence" id="evidence">
+        <div class="case-section-head"><span>04 / MEASUREMENT</span><h2>策略有没有变好，<br>要分开看几件事。</h2></div>
+        <div class="case-pain-grid">
+          <article><b>OPS</b><h3>执行是否稳定</h3><p>建议观察取数与日报采集是否完整、订货表是否生成、异常是否可发现，以及人工补处理集中在哪些步骤。</p></article>
+          <article><b>STOCK</b><h3>库存是否更合理</h3><p>建议按门店和品类观察缺货、库存周转与滞销情况，避免只看订货量变化就判定策略有效。</p></article>
+          <article><b>CONTROL</b><h3>对照是否可信</h3><p>新旧策略比较需要尽量保持门店、周期和活动条件可比，并记录促销、季节与临时调拨等干扰因素。</p></article>
+        </div>
+        <p class="case-note">以上是后续验收时应补齐的观察口径，不是已经取得的结果。由于缺少同期对照数据和后台材料，本页不声称缺货率下降、周转提升或人工节省达到某个百分比。</p>
+      </section>
+
+      <section class="case-section case-outcome">
+        <div class="case-section-head"><span>05 / OUTCOME</span><h2>交付的不是一张表，<br>而是持续校准的能力。</h2></div>
+        <div class="case-copy-grid">
+          <p>项目把取数、订货表生成、T+2 订货、日报采集和策略校准连成可复用的工程流程，减少重复手工操作和对个人经验的依赖。Python 负责数据处理，RPA 负责连接系统操作，两者共同进入门店真实工作流。</p>
+          <p>这个案例体现了韩金在零售现场的另一种交付：不是只做一个 AI 对话入口，而是理解订货节奏、表格、日报和异常，把自动化放进具体经营动作里，再用新旧策略对照推动迭代。</p>
+        </div>
+        <div class="case-boundary"><h3>自动化不等于取消门店判断</h3><p>补货规则需要随商品、季节、活动和门店状态变化。现有材料能够证明流程工程化与策略对照机制，但不能证明完全无人值守，也不能替代严格的库存实验和财务结果核算。</p></div>
+      </section>
+
+      <aside class="case-cta" aria-labelledby="case-cta-title">
+        <figure class="case-cta-portrait"><img src="./assets/avatar.jpg" alt="韩金 HAN JIN" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <div class="case-cta-copy"><span>NEXT STEP / STORE OPS</span><h2 id="case-cta-title">把重复取数、制表和订货，接成稳定流程。</h2><p>欢迎说明门店数量、订货周期和现有系统，先找出最适合自动化、最容易验证的一段流程。</p></div>
+        <div class="case-cta-actions"><a class="case-cta-primary" href="mailto:han714jin@gmail.com?subject=门店补货与%20RPA%20流程咨询&amp;body=韩金你好，我想咨询门店补货、订货表与%20RPA%20流程自动化。%0A%0A门店数量与订货周期：%0A目前的取数和订货方式：%0A希望优先解决的问题：">聊聊门店补货流程<span aria-hidden="true">↗</span></a><a class="case-cta-secondary" href="./index.html#contact">查看合作方式与其他联系方式</a></div>
+      </aside>
+
+      <nav class="case-pager" aria-label="案例导航">
+        <a href="./index.html#proj-08">← 返回项目集合</a>
+        <a href="./case-pet-scrm.html">阅读宠物 SCRM 案例 →</a>
+        <a href="./case-feishu-erp.html">阅读飞书协同案例 →</a>
+        <a href="./index.html#contact">讨论门店流程落地 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="case-footer"><span>HAN JIN · AI PRODUCT / FDE</span><span>CASE 08 · REPLENISHMENT LOOP</span></footer>
+  <script src="./case-context.js" defer></script>
+</body>
+</html>

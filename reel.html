@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Loader → 3D Carousel · 韩金 HAN JIN</title>
+<meta name="description" content="Loader 与 Hero 是同一 3D 场景的两个时刻：卡片发牌成环，计数器完成后展开成首页轮播。">
+<link rel="preload" href="./assets/fonts/PlayfairDisplay-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./avi.css">
+<link rel="stylesheet" href="./reel.css">
+</head>
+<body class="reel-page">
+
+<!-- Loader 白底：卡片在其上（z101），loader 淡出时卡片不停 -->
+<div class="reel-loader" id="reelLoader">
+  <div class="reel-loader-word" id="reelLoaderWord">Han.</div>
+  <div class="reel-loader-caption">Loading Reels</div>
+  <div class="reel-scramble" id="reelScramble">LOADING REELS</div>
+  <div class="reel-counter" aria-label="加载进度">
+    <span class="reel-digit"><span class="reel-digit-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="reel-digit"><span class="reel-digit-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="reel-digit"><span class="reel-digit-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="reel-pct">%</span>
+  </div>
+</div>
+
+<button class="reel-skip" id="reelSkip" type="button">SKIP INTRO ↗</button>
+
+<!-- 3D 舞台：16 张卡片在圆柱内侧 -->
+<div class="reel-stage" id="reelStage">
+  <div class="reel-ring" id="reelRing"></div>
+</div>
+
+<!-- 展开后的首页 chrome：header / headline / 控制，与环重叠出现 -->
+<div class="reel-chrome" id="reelChrome">
+  <header class="reel-header">
+    <span class="reel-word">Han.</span>
+    <nav>
+      <a href="./index.html">Build</a>
+      <a href="./brand.html">Brand</a>
+      <a href="./brands.html">Learn</a>
+    </nav>
+  </header>
+
+  <div class="reel-headline">
+    <p class="avi-kicker">BUILD: PRODUCTS FOR FOUNDERS</p>
+    <h2>把 AI，<br><span class="avi-ul">从想法</span><br>做到上线。</h2>
+    <p>4 年一线交付，宠物连锁与零售现场出身的 AI 产品经理 / FDE。拖动圆环，看看真实的现场与作品。</p>
+    <a class="reel-cta" href="./index.html">进入完整作品集 ↗</a>
+  </div>
+
+  <p class="reel-hint">DRAG · SWIPE · SCROLL TO TURN</p>
+  <div class="reel-ctrl">
+    <button type="button" id="reelPrev" aria-label="上一张">‹</button>
+    <span class="reel-idx" id="reelIdx">01 / 16</span>
+    <button type="button" id="reelNext" aria-label="下一张">›</button>
+  </div>
+</div>
+
+<script src="./reel.js" defer></script>
+</body>
+</html>

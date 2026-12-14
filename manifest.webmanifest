@@ -1,0 +1,20 @@
+{
+  "name": "韩金 HAN JIN — 实际轨迹 · 代表交付",
+  "short_name": "韩金 HAN JIN",
+  "description": "FDE / AI 产品经理 / 企业 AI 转型顾问。零售连锁 AI 化、Agent 落地与批量内容生产，服务上万商家。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "categories": ["business", "portfolio", "productivity"],
+  "icons": [
+    { "src": "./assets/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

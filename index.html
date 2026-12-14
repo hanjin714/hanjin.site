@@ -1,58 +1,669 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="韩金｜AI应用产品与企业落地。真实业务现场、Agent执行框架、企业协同中台与小团队项目交付实践。">
-<meta name="theme-color" content="#070713"><title>韩金｜AI应用产品 · 业务现场 · 团队交付</title>
-<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./review.css"><link rel="stylesheet" href="./experience.css"><link rel="stylesheet" href="./cinematic.css"><link rel="stylesheet" href="./story.css"><link rel="stylesheet" href="./gallery.css"><script defer src="./assets/vendor/three.min.js"></script><script defer src="./script.js"></script><script defer src="./experience.js"></script><script defer src="./cinematic.js"></script><script defer src="./story.js"></script><script defer src="./gallery.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>韩金 HAN JIN · Build / Learn / Cases</title>
+<meta name="description" content="韩金 HAN JIN 的单页作品站：保留发牌 Loader → 3D Carousel 开场，把 Build、Learn、案例与联系方式合并到一个网页里。4 年一线交付，AI 产品经理 / FDE。">
+<meta name="theme-color" content="#f3f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111110'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%232f55ff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hanjin.site/">
+<meta property="og:title" content="韩金 HAN JIN · Build / Learn / Cases">
+<meta property="og:site_name" content="韩金 HAN JIN">
+<meta property="og:description" content="一个网页看完 Build、Learn 与真实案例。开场保留 Reel 发牌 Loader → 3D Carousel。">
+<meta property="og:image" content="https://hanjin.site/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hanjin.site/">
+<!-- 开源字体：全部本地化 woff2 -->
+<link rel="preload" href="./assets/fonts/PlayfairDisplay-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/NotoSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"韩金","alternateName":"HAN JIN","jobTitle":"AI 产品经理 / FDE","email":"mailto:han714jin@gmail.com","url":"https://hanjin.site","image":"https://hanjin.site/assets/avatar.jpg","description":"把 AI 产品从想法做到上线。宠物连锁与零售现场出身的 AI 产品经理 / FDE。","sameAs":["https://hanjin.site","https://www.beilunjuzhen.cn","https://github.com/hanjin714"]}
+</script>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./avi.css">
+<link rel="stylesheet" href="./brands.css">
+<link rel="stylesheet" href="./reel.css">
+<link rel="stylesheet" href="./fab-avatar.css">
+<link rel="stylesheet" href="./merged.css?v=18">
 </head>
-<body>
-<a class="skip-link" href="#main">跳到简历内容</a><div class="film-grain" aria-hidden="true"></div>
-<header class="site-header"><a class="brand" href="#opening"><b>HJ</b><span>HAN JIN<small>FIELD NOTES / 2026</small></span></a><nav aria-label="主导航"><a href="#journey">实践轨迹</a><a href="#delivery">代表交付</a><a href="#work">公开作品</a><a href="#contact">联系</a></nav><button id="motion-toggle" type="button" aria-pressed="false">暂停动效</button></header>
-<main id="main">
-<section class="intro-film" id="opening" aria-label="韩金个人作品集开场"><div class="intro-sticky"><canvas id="intro-canvas" aria-hidden="true"></canvas><div class="intro-shade" aria-hidden="true"></div><div class="intro-topline"><span>HAN JIN / PERSONAL FIELD JOURNAL</span><span>2022 — NOW</span></div><div class="intro-wordmark" aria-hidden="true">HJ<span> / 01</span></div><div class="intro-copy"><p>AI PRODUCT · FDE · BUILDER</p><h1>让想法，<br><em>进入现实。</em></h1><div>从业务现场出发，用 AI、产品与工程，<br>把复杂的问题变成真正运行的事物。</div><a href="#gallery">探索我的实践 <span>↘</span></a></div><div class="intro-bottom"><span>SCROLL TO EXPLORE</span><span class="intro-progress"><i></i></span><a href="#gallery">跳过开场 ↓</a></div></div></section>
-<section class="spatial-gallery" id="gallery" aria-labelledby="gallery-title"><div class="gallery-stage"><div class="gallery-heading"><p>HAN JIN / SELECTED PRACTICE</p><h2 id="gallery-title">想法，<br>在现场发生。</h2></div><div class="gallery-space">
-<article class="gallery-item item-retail"><div class="gallery-content"><span>01 / RETAIL × AI</span><div class="gallery-large">04<small>家门店</small></div><h3>从经营现场出发</h3><p>客户、销售、库存与复购。先理解业务，再寻找 AI 的位置。</p><a href="#story-retail">走进经营现场 ↗</a></div></article>
-<article class="gallery-item item-agent"><div class="gallery-content"><span>02 / AGENT × EXECUTION</span><div class="gallery-diagram" aria-hidden="true"><i>意图</i><b>→</b><i>执行</i><b>→</b><i>反馈</i></div><h3>让 AI 进入工作流</h3><p>将任务拆解、工具调用和业务执行连接成可以交付的流程。</p><a href="#delivery">查看代表交付 ↗</a></div></article>
-<article class="gallery-item item-product"><div class="gallery-content"><span>03 / PRODUCT × BUILD</span><div class="gallery-code" aria-hidden="true">IDEA<br><em>↓</em><br>BUILD<br><em>↓</em><br>REALITY</div><h3>从想法到可用产品</h3><p>将业务判断、产品设计与工程实践结合，在真实反馈中迭代。</p><a href="#work">探索公开作品 ↗</a></div></article>
-<article class="gallery-item item-talk"><img src="./assets/speaking/agent-community-talk-02.webp" alt="韩金在火山引擎 Agent 开发者社区分享" loading="lazy"><div class="gallery-content"><span>04 / COMMUNITY × SHARING</span><h3>把实践带到现场</h3><p>分享 Agent、工作流和真实业务中的探索。</p><a href="#speaking">查看分享现场 ↗</a></div></article>
-</div><div class="gallery-footer"><span>SELECTED PRACTICE / 2023 — NOW</span><div class="gallery-progress"><i></i></div><span id="gallery-count">01 / 04</span><a href="#story">进入完整故事 ↓</a></div></div></section>
-<section id="story" class="story" aria-label="韩金的实践故事">
-<div class="story-shell"><aside class="story-aside" aria-label="故事章节"><span>THE STORY / 韩金</span><div class="story-track"><i></i></div><div class="story-index"><strong id="story-current">01</strong><span> / 05</span></div><nav class="story-nav" aria-label="跳转到故事章节"><a href="#story-expression" aria-label="第一章：内容与表达">01</a><a href="#story-retail" aria-label="第二章：走进经营现场">02</a><a href="#story-agent" aria-label="第三章：让 AI 进入业务">03</a><a href="#story-delivery" aria-label="第四章：从构建到交付">04</a><a href="#story-community" aria-label="第五章：分享与交流">05</a></nav></aside>
-<div class="story-scenes">
-<article class="story-scene scene-expression" id="story-expression" data-story-index="01"><div class="story-copy"><p class="story-eyebrow">01 / 2022 — 2023 · THE FIRST FRAME</p><h2>先学会看见，<br>再学会<em>表达。</em></h2><p>我的起点不是一间实验室，而是拍摄现场和内容工作。从选题、脚本到镜头与剪辑，我开始思考：怎样把一件事讲清楚，让它真正抵达一个人？</p><span class="story-bridge">后来，这个问题带我走进了真实的生意里。<b>↓</b></span></div><div class="story-art story-frame" aria-label="内容创作过程示意"><div class="frame-outline"><span>FRAME / 001</span><strong>OBSERVE<br>→ CREATE</strong><div class="frame-cross">+</div><small>IDEA / SCRIPT / IMAGE</small></div><p>从观察，到表达</p></div></article>
-<article class="story-scene scene-retail" id="story-retail" data-story-index="02"><div class="story-copy"><p class="story-eyebrow">02 / 2023 — 2025 · THE BUSINESS FIELD</p><h2>走进门店后，<br>问题有了<em>重量。</em></h2><p>作为连锁宠物门店合伙人之一，我参与门店经营与数字化。客户跟进、库存、合同和团队协作，每个环节都不是抽象需求，而是每天真实发生的事。</p><a class="story-link" href="#experience">了解经营经历 <span>↗</span></a><span class="story-bridge">我开始寻找：技术能不能接住这些琐碎？<b>↓</b></span></div><div class="story-art retail-art" aria-label="四家门店经营实践"><span class="art-kicker">RETAIL / REAL-WORLD PRACTICE</span><strong>04<span>家门店</span></strong><p>客户 · 库存 · 合同 · 团队</p><div class="retail-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><small>从一线经营出发</small></div></article>
-<article class="story-scene scene-agent" id="story-agent" data-story-index="03"><div class="story-copy"><p class="story-eyebrow">03 / 2025 · AI IN THE WORKFLOW</p><h2>AI 不该只会回答。<br>它应该<em>参与工作。</em></h2><p>从门店的客户跟进和重复咨询出发，我开始搭建 AI SCRM、Agent 与 RPA 工作流。把分散的信息连接起来，让提醒、回复和跟进成为真正可执行的动作。</p><a class="story-link" href="#work">查看产品实践 <span>↗</span></a><span class="story-bridge">从一个场景出发，逐渐走向更复杂的系统。<b>↓</b></span></div><div class="story-art flow-art" aria-label="业务工作流概念示意"><span class="art-kicker">A WORKFLOW, NOT JUST A CHAT</span><div class="flow-line"><div><small>01</small><strong>发现问题</strong><span>BUSINESS</span></div><div><small>02</small><strong>组织任务</strong><span>AGENT</span></div><div><small>03</small><strong>执行与反馈</strong><span>ACTION</span></div></div><p>业务流程概念示意，非真实系统界面</p></div></article>
-<article class="story-scene scene-build" id="story-delivery" data-story-index="04"><div class="story-copy"><p class="story-eyebrow">04 / 2026 · BUILD & DELIVER</p><h2>从一个想法，<br>到一条<em>交付链路。</em></h2><p>走进企业业务现场后，挑战变成了跨系统执行与团队协作。我主导自研 Harness 的关键执行环节，与团队及合作伙伴共同推进核心商品运营链路。</p><a class="story-link" href="#delivery">深入代表项目 <span>↗</span></a><span class="story-bridge">做出来之后，也要把经验讲给更多人听。<b>↓</b></span></div><div class="story-art build-art" aria-label="Agent 交付过程概念示意"><span class="art-kicker">FROM INTENT TO EXECUTION</span><div class="build-visual"><span class="build-box box-one">INTENT</span><i></i><span class="build-center">HARNESS<small>EXECUTION</small></span><i></i><span class="build-box box-two">ACTION</span></div><p>跨系统执行概念示意，非真实系统拓扑</p></div></article>
-<article class="story-scene scene-community" id="story-community" data-story-index="05"><div class="story-copy"><p class="story-eyebrow">05 / COMMUNITY · KEEP SHARING</p><h2>把实践讲清楚，<br>也是<em>交付的一部分。</em></h2><p>在火山引擎 Agent 开发者社区，我把工作流、工具调用和企业 AI 实践带到线下，与开发者和业务团队一起讨论：技术怎样进入真实工作。</p><a class="story-link" href="#speaking">更多现场照片 <span>↗</span></a><a class="story-end-link" href="#delivery">继续探索我的项目 <span>↓</span></a></div><figure class="story-art community-art"><img src="./assets/speaking/agent-community-talk-02.webp" alt="韩金在火山引擎 Agent 开发者社区现场分享" loading="lazy" width="1200" height="800"><figcaption>AGENT DEVELOPER GROUP / 线下分享现场</figcaption></figure></article>
-</div></div></section>
-<section id="top" class="chapter hero" data-chapter="INTRO" data-number="01" hidden>
-<div class="hero-universe" aria-hidden="true"><canvas id="universe"></canvas><span class="universe-label">A FIELD JOURNAL <i></i> 2022 — NOW</span><span class="universe-index">01 / THE BEGINNING</span></div>
-<div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> OPEN TO WORK · AI PRODUCT / FDE</p><p class="hero-name">韩金 <span>HAN JIN</span></p><h2><span>进入业务现场。</span><span>把 AI <em>交付出去。</em></span></h2><p class="lede">从连锁零售合伙人 / CIO，到 AI 团队负责人。主导自研 Harness 关键执行环节，连接业务、工程与小团队，把 AI 方案推进成可验证的交付。</p><div class="hero-actions"><a class="button primary" href="#delivery">看代表交付 ↘</a><a class="button" href="#experience">阅读工作经历</a><a class="text-link" href="mailto:han714jin@gmail.com">联系我 ↗</a></div><div class="hero-signals"><a href="#delivery">自研 Harness <small>关键构建</small></a><a href="#experience">3 人 AI 团队 <small>带领 2 名成员</small></a><a href="#work">经营与产品 <small>历史作品可查看</small></a></div></div>
-<div class="spatial-portrait" aria-label="围绕韩金环转的项目与经历展示"><div class="spatial-aura" aria-hidden="true"></div><div class="spatial-axis" aria-hidden="true"></div><div class="portrait-anchor"><img src="./assets/speaking/agent-community-talk-02.webp" alt="韩金在开发者社区现场分享" width="1200" height="800" decoding="async"><div><span>BUSINESS-FIRST BUILDER</span><strong>韩金</strong><small>经营者视角 × 工程交付</small></div></div><a class="orbit-panel" href="#delivery"><span>01 / KEY BUILD</span><strong>自研 Harness</strong><p>商品运营 Agent<br>跨系统执行与交付</p><small class="orbit-link">阅读代表交付 ↗</small></a><a class="orbit-panel" href="#systems"><span>02 / PRODUCT</span><strong>企业 AI 中台</strong><p>把分散应用与协作<br>组织进产品入口</p><small class="orbit-link">查看产品实践 ↗</small></a><a class="orbit-panel" href="#experience"><span>03 / BUSINESS FIELD</span><strong>零售合伙人 / CIO</strong><p>会员、复购、门店运营<br>从经营现场理解产品</p><small class="orbit-link">回看经营经历 ↗</small></a><a class="orbit-panel" href="#work"><span>04 / INDEPENDENT WORK</span><strong>独立产品构建</strong><p>SCRM · 小程序 · H5<br>从想法到上线与迭代</p><small class="orbit-link">浏览公开作品 ↗</small></a><span class="spatial-footnote">悬停停住 · 点击进入案例</span></div>
-<a class="scroll-cue" href="#delivery">向下阅读，一幕一段经历 <span>↓</span></a>
-</section>
-<section id="journey" class="chapter journey" data-chapter="JOURNEY" data-number="02" aria-labelledby="journey-title">
-<div class="journey-intro"><p class="eyebrow">THE JOURNEY / 2022 — NOW</p><h2 id="journey-title">不是一条直线，<br>是一条<em>持续实践的轨迹。</em></h2><p>从内容现场到经营现场，再到 AI 产品与交付。每一步，都在尝试把想法变成真实的结果。</p></div>
-<div class="journey-layout"><div class="journey-rail" role="tablist" aria-label="选择经历年份">
-<button type="button" class="journey-tab" role="tab" id="tab-2022" aria-controls="journey-panel" aria-selected="true" data-index="0"><span>01</span><strong>2022</strong><small>内容与表达</small></button>
-<button type="button" class="journey-tab" role="tab" id="tab-2023" aria-controls="journey-panel" aria-selected="false" data-index="1" tabindex="-1"><span>02</span><strong>2023</strong><small>走进经营现场</small></button>
-<button type="button" class="journey-tab" role="tab" id="tab-2025" aria-controls="journey-panel" aria-selected="false" data-index="2" tabindex="-1"><span>03</span><strong>2025</strong><small>AI 进入业务</small></button>
-<button type="button" class="journey-tab" role="tab" id="tab-2026" aria-controls="journey-panel" aria-selected="false" data-index="3" tabindex="-1"><span>04</span><strong>2026</strong><small>从构建到交付</small></button>
-</div><div id="journey-panel" class="journey-panel" role="tabpanel" aria-labelledby="tab-2022" tabindex="0"><div class="journey-panel-copy"><p class="journey-kicker" id="journey-kicker">CHAPTER 01 / THE FIRST FRAME</p><h3 id="journey-heading">从镜头开始，<br>理解人和表达。</h3><p id="journey-description">从新媒体运营、拍摄与剪辑出发，学习如何发现故事、组织内容，也开始理解作品怎样抵达真实的人。</p><a id="journey-link" href="#work">探索公开作品 <span>↗</span></a></div><div class="journey-photo"><img id="journey-image" src="./assets/speaking/agent-community-talk-01.webp" alt="韩金在线下交流现场，资料照片" loading="lazy"><span id="journey-photo-label">社区分享 / 资料照片</span></div><span class="journey-counter" id="journey-counter">01 / 04</span></div></div>
-</section>
-<section id="delivery" class="chapter" data-chapter="DELIVERY" data-number="02">
-<div class="section-head"><p class="eyebrow">02 / SELECTED CASE · 01</p><h2>不是做一个助手，<br>是让业务<em>真正执行。</em></h2><p>2026.07—09 / 企业零售场景。我的责任：自研 Harness 关键环节、方案拆解与跨团队推进；与外部伙伴共同完成核心上架链路。</p></div>
-<div class="flagship-layout"><article class="flagship-card"><div class="card-top"><span>RETAIL × AGENT × HARNESS</span><span class="badge">自研 Harness · 主导交付</span></div><h3>跨系统商品运营 Agent</h3><p class="case-lede">将商家的业务指令转成实际商品操作，让 AI 从“给出回答”走到“完成任务”。</p><dl class="case-facts"><div><dt>业务卡点</dt><dd>非标商品缺少标准信息，运营任务横跨多个系统。单点工具能处理一环，却难以接住完整业务。</dd></div><div><dt>我的主导贡献</dt><dd>主导自研 Harness 关键执行环节，拆解业务目标与交付节点，协调业务方和外部技术伙伴，把分散能力组织成可执行流程。</dd></div><div><dt>交付成果</dt><dd>共同完成核心商品上架链路，让业务指令、商品信息处理与后台执行形成闭环，不再停留于对话演示或孤立脚本。</dd></div><div><dt>代表能力</dt><dd>业务场景判断、Agent 执行框架构建、跨系统集成与跨团队交付。</dd></div></dl><div class="case-tags"><span>关键框架自研</span><span>非标业务落地</span><span>多方协同交付</span></div></article><div class="image-slot" role="img" aria-label="预留项目图片位置，当前为抽象代码图，不含真实业务截图">
-<!-- 后续放入 assets/project-cover.webp，再将下方 SVG 替换为 img；仅用获准公开的素材。 -->
-<svg viewBox="0 0 600 420" aria-hidden="true"><defs><linearGradient id="slot-gradient"><stop stop-color="#63f6ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><path d="M80 250L190 140L300 250L410 140L520 250" fill="none" stroke="url(#slot-gradient)" stroke-width="2"/><path d="M80 280L190 170L300 280L410 170L520 280" fill="none" stroke="url(#slot-gradient)" opacity=".25"/><g fill="#111528" stroke="url(#slot-gradient)"><rect x="60" y="220" width="40" height="40" transform="rotate(45 80 240)"/><rect x="170" y="110" width="40" height="40" transform="rotate(45 190 130)"/><rect x="265" y="210" width="70" height="70" transform="rotate(45 300 245)"/><rect x="390" y="110" width="40" height="40" transform="rotate(45 410 130)"/><rect x="500" y="220" width="40" height="40" transform="rotate(45 520 240)"/></g></svg><span class="slot-index">FIG. 01 / EXECUTION ARCHITECTURE</span><strong>HARNESS</strong><p>公开版能力示意 · 非真实系统架构</p></div></div><div class="case-deep-dive"><p class="eyebrow">DEEP DIVE / 可以继续聊的三个判断</p><details><summary>为什么要有 Harness，而不只是一条提示词？</summary><p>业务需求理解和系统执行承担不同责任。我的主导部分是关键执行框架与任务衔接，让分散工具进入共同交付路径；这也是我区分“能回答”与“能执行”的产品判断。</p></details><details><summary>哪些由我主导，哪些依靠协作完成？</summary><p>我主导关键执行环节的自研 Harness、业务目标拆解和方案推进；外部伙伴与团队共同完成核心链路。这里呈现个人责任，不把协作项目写成个人独立完成。</p></details><details><summary>怎样判断这次交付不是一场演示？</summary><p>以业务任务能否串联到实际商品操作为判断点。已有记录支持核心商品上架链路完成；公开页面不扩大为全部范围已正式投产，也不展示受限系统、合作方或操作细节。</p></details></div><div class="principle-strip"><span>抽象能力示意 / 非真实系统拓扑</span><ol><li>理解需求</li><li>组织任务</li><li>调度执行</li><li>核验结果</li><li>交付反馈</li></ol></div>
-</section>
-<section id="systems" class="chapter" data-chapter="SYSTEMS" data-number="03"><div class="section-head"><p class="eyebrow">03 / SELECTED CASES · 02—03</p><h2>从执行链路，<br>到企业的<em>协作与数据。</em></h2><p>同一份工作中的另外两项代表实践：让分散能力有共同入口，让非结构化信息成为可追踪的业务资产。</p></div><div class="systems-grid">
-<article class="system-card"><span class="card-index">02 / AI WORKSPACE</span><h3>企业 AI 协同中台</h3><p><strong>业务卡点：</strong>AI 应用、任务和业务信息分散，工具接入不等于团队能协同使用。</p><p><strong>我的贡献：</strong>参与构建角色工作台、应用入口、任务协同与数据看板，将业务使用和项目推进放进统一产品框架。</p><p><strong>形成的交付：</strong>构建可演进的内部产品原型，为业务应用接入和团队协作提供统一入口，继续按实际使用反馈迭代。</p><div class="system-footer"><span>产品结构 · 业务接入 · 团队协作</span><span>企业内部产品</span></div></article>
-<article class="system-card"><span class="card-index">03 / BUSINESS DATA PIPELINE</span><h3>招商通话数据闭环</h3><p><strong>业务卡点：</strong>通话记录与录音分离，内容难检索、难关联，销售复盘缺少可靠数据基础。</p><p><strong>我的贡献：</strong>推动录音获取、有效内容转写、记录匹配与一一回写，纳入异常识别和质量核验，打通非结构化信息到业务记录的链路。</p><p><strong>形成的交付：</strong>完成可追溯的通话数据闭环，把分散录音转成可查询、可复盘的业务资料，为线索分析与后续 CRM 自动化建立基础。</p><div class="system-footer"><span>系统衔接 · 数据治理 · 质量验证</span><span>端到端数据交付</span></div></article></div></section>
-<section id="experience" class="chapter" data-chapter="LEADERSHIP" data-number="04"><div class="section-head"><p class="eyebrow">04 / EXPERIENCE · 2026.07—2026.09</p><h2>能亲自做，<br>也要<em>推动团队交付。</em></h2></div><div class="experience-layout"><div class="role-card"><p class="eyebrow">RECENT ROLE</p><h3>AI 团队负责人</h3><p>三人团队，带领两名成员。工作覆盖业务需求讨论、方案设计、关键节点拆分、进度跟进和跨团队协调。</p><p class="source-note">从业务立项到关键构建，再到团队协作与交付推进：既承担核心技术环节，也对项目整体路径负责。</p></div><ol class="responsibility-list"><li><span>01</span><div><h3>把业务目标翻译成项目</h3><p>明确使用者、输入数据、方案路径与阶段产出，让立项讨论进入可执行节点。</p></div></li><li><span>02</span><div><h3>在关键环节亲自构建</h3><p>承担原型、执行框架与系统集成实践，用可运行结果验证方案。</p></div></li><li><span>03</span><div><h3>把协作推进到结果</h3><p>协调业务方、组员和外部技术伙伴，用节点跟进、阻塞识别与阶段评审推进交付。</p></div></li></ol></div><div class="career-history"><div class="history-intro"><p class="eyebrow">BEFORE THE RECENT ROLE / RETAIL × ENTREPRENEURSHIP</p><h3>更早，我在经营现场<br>理解 AI 为什么值得做。</h3><p>西南连锁宠物店合伙人 / CIO。面对老板、销售、运营、门店与经销客户，把技术放进真实经营约束，而不是只做模型实验。</p></div><div class="history-cases"><article><span>01 / CUSTOMER OPERATIONS</span><h4>会员、复购与销售跟进</h4><p>围绕客户生命周期、会员沉淀与私域运营开展 AI SCRM 实践，将客户信息、跟进提醒和复购动作组织成工作流。</p></article><article><span>02 / STORE WORKFLOWS</span><h4>从门店问题到自动化路径</h4><p>结合门店销售、库存运营与客服辅助场景，拆解流程断点，使用 Agent、RPA 与飞书协同能力连接数据和执行动作。</p></article><article><span>03 / BUSINESS THINKING</span><h4>用经营逻辑判断产品价值</h4><p>从收入、人效和流程结果出发，先诊断业务，再重建数据结构、编排执行链路，最后交付业务团队能使用的产品。</p></article></div></div></section>
-<section id="work" class="chapter" data-chapter="PROOF" data-number="05"><div class="section-head"><p class="eyebrow">05 / PUBLIC WORK</p><h2>想法之外，<br><em>还有可查看的作品。</em></h2><p>从经营问题出发，做工作流、独立产品与公开研究。以下是可公开展示的个人实践，与企业协作项目分开呈现。</p></div><div class="work-grid"><article class="work-card"><span>WORKFLOW EXPERIMENT</span><h3>paixingren AI SCRM</h3><p>围绕客户信息、复购与销售提醒，探索可执行的跟进工作流。</p><small>个人工作流实验</small></article><article class="work-card"><span>PRODUCT EXPLORATION</span><h3>悖论矩阵小程序</h3><p>将案例、诊断、预约与内容生成组织成面向经营者的服务入口。</p><small>个人产品探索</small></article><a class="work-card" href="https://hexmahjong.fun" target="_blank" rel="noreferrer"><span>LIVE H5 PRODUCT ↗</span><h3>HexMahjong</h3><p>从创意、开发到上线与分发，独立完成 H5 产品构建。</p><small>访问产品</small></a><a class="work-card" href="https://github.com/hanjin714/ai-enterprise-revenue-forecast" target="_blank" rel="noreferrer"><span>PUBLIC RESEARCH ↗</span><h3>AI 企业收入预测综述</h3><p>围绕技术能力与经营判断展开公开研究和方法梳理。</p><small>阅读仓库</small></a><a class="work-card" href="https://www.beilunjuzhen.cn" target="_blank" rel="noreferrer"><span>COMMERCIAL WEBSITE ↗</span><h3>悖论矩阵商业官网</h3><p>面向企业经营者的 AI 落地服务入口，连接业务诊断、案例展示、预约与品牌信任。</p><small>访问商业官网</small></a></div><div class="stack-line"><span>TOOLS I BUILD WITH</span><p>Python / API / Agent / RPA / 飞书 CLI / Codex / Claude Code / Web MVP</p></div><div class="capability-archive"><div><p class="eyebrow">END-TO-END DELIVERY</p><h3>从需求、原型到上线</h3><p>需求调研、数据结构、API 集成、Web / H5 / 小程序及后台构建，使用 AI Coding 工具快速验证 MVP，再部署和迭代。</p></div><div><p class="eyebrow">AGENT × BUSINESS</p><h3>按业务选择工具链</h3><p>Agent、RPA、MCP、RAG、工具调用与飞书 CLI 各有边界。选型围绕任务成功率、执行时长、人工接管和业务结果展开。</p></div><div><p class="eyebrow">GROWTH × KNOWLEDGE</p><h3>增收思路与可复用方法</h3><p>小模型找规律、中模型做放大、大模型嵌入运营闭环；覆盖客户分层、召回与复购策略、企业 AI 诊断、工作流培训和 MVP 交付。</p></div></div></section>
-<section id="speaking" class="chapter" data-chapter="COMMUNITY" data-number="06"><div class="section-head"><p class="eyebrow">06 / FIELD KNOWLEDGE</p><h2>把实践讲清楚，<br><em>也是交付的一部分。</em></h2><p>火山引擎 Agent 开发者社区线下分享。围绕 Agent、飞书 CLI 与工作流，把工具能力放回真实协作场景。</p></div><div class="speaking-layout"><figure><img id="speaking-image" src="./assets/speaking/agent-community-talk-02.webp" alt="韩金在 Agent 开发者社区线下分享" loading="lazy" width="1200" height="800"><figcaption id="speaking-caption">Claw Agent × 飞书 CLI 工作流实践</figcaption></figure><div class="speaking-side"><p class="eyebrow">COMMUNICATION × DELIVERY</p><h3>和业务方讲目标，<br>和技术伙伴讲路径。</h3><p>在经营者、运营人员和开发者之间切换表达，让方案既能被理解，也能继续执行。</p><div class="gallery-controls" aria-label="选择分享照片"><button class="active" type="button" data-image="agent-community-talk-02.webp" data-caption="Claw Agent × 飞书 CLI 工作流实践" aria-pressed="true">分享现场</button><button type="button" data-image="agent-community-talk-06.webp" data-caption="现场问答与方法拆解" aria-pressed="false">现场问答</button><button type="button" data-image="agent-community-talk-07.webp" data-caption="Agent 开发者社区合影" aria-pressed="false">社区合影</button><button type="button" data-image="agent-community-talk-05.webp" data-caption="AI 动嘴与本地部署" aria-pressed="false">AI 动嘴与本地部署</button><button type="button" data-image="agent-community-talk-01.webp" data-caption="从工具调用到业务工作流" aria-pressed="false">从工具调用到业务工作流</button><button type="button" data-image="agent-community-talk-03.webp" data-caption="业务语境里的 Agent" aria-pressed="false">业务语境里的 Agent</button><button type="button" data-image="agent-community-talk-04.webp" data-caption="社区现场分享" aria-pressed="false">社区现场分享</button></div></div></div></section>
-<section id="contact" class="chapter contact" data-chapter="NEXT" data-number="07"><p class="eyebrow">07 / THE NEXT CHAPTER</p><h2>下一段，<br>继续走进<em>真实业务。</em></h2><p class="lede">寻找 AI 产品经理、企业 AI 应用与 FDE 方向机会。希望和有真实用户、明确目标与研发协作的团队，一起把产品做深。</p><a class="contact-email" href="mailto:han714jin@gmail.com">han714jin@gmail.com ↗</a><div class="hero-actions"><a class="button primary" href="mailto:han714jin@gmail.com?subject=AI%E4%BA%A7%E5%93%81%20%2F%20FDE%20%E9%9D%A2%E8%AF%95%E6%B2%9F%E9%80%9A">约一次面试交流 ↗</a><button class="button" id="copy-email" type="button">复制邮箱</button><button class="button" id="print-resume" type="button">打印 / 保存简历</button><a class="button" href="https://github.com/hanjin714" target="_blank" rel="noreferrer">GitHub ↗</a><a class="text-link" href="https://www.beilunjuzhen.cn" target="_blank" rel="noreferrer">独立合作入口 ↗</a></div><p id="contact-feedback" role="status" aria-live="polite"></p><p class="contact-note">公开页面不展示受限合作方、业务数据、项目视频或内部操作链路。</p></section>
-</main><footer><span>韩金 / HAN JIN</span><span>BUILT WITH CODE. GROUNDED IN BUSINESS.</span><a href="#opening">回到开场 ↑</a></footer>
-</body></html>
+<body class="avi-page merged-page">
+<div class="avi-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#build">跳到主要内容</a>
+
+<!-- ============================================================
+     开场：保留 Reel Loader → 3D Carousel
+     与下方内容同处一个 HTML 文件；关闭开场后直接落在 Build 区
+     ============================================================ -->
+<div class="reel-loader" id="reelLoader">
+  <div class="reel-loader-word" id="reelLoaderWord">Han.</div>
+  <div class="reel-loader-caption">Loading Reels</div>
+  <div class="reel-scramble" id="reelScramble">LOADING REELS</div>
+  <div class="reel-counter" aria-label="加载进度">
+    <span class="reel-digit"><span class="reel-digit-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="reel-digit"><span class="reel-digit-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="reel-digit"><span class="reel-digit-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="reel-pct">%</span>
+  </div>
+</div>
+
+<button class="reel-skip" id="reelSkip" type="button">SKIP INTRO ↓</button>
+
+<div class="reel-stage" id="reelStage">
+  <div class="reel-ring" id="reelRing"></div>
+</div>
+
+<div class="reel-chrome" id="reelChrome">
+  <header class="reel-header">
+    <span class="reel-word">Han.</span>
+    <nav aria-label="开场内导航">
+      <a href="#build">Build</a>
+      <a href="#learn">Learn</a>
+      <a href="#cases">Cases</a>
+    </nav>
+  </header>
+
+  <div class="reel-headline">
+    <p class="avi-kicker">BUILD: PRODUCTS FOR FOUNDERS</p>
+    <h2>把 AI，<br><span class="avi-ul">从想法</span><br>做到上线。</h2>
+    <p>4 年一线交付，宠物连锁与零售现场出身的 AI 产品经理 / FDE。拖动画面转环，向下滚动直接进入完整作品集；每张卡都能定位到具体案例。</p>
+    <a class="reel-cta" data-cursor="进入" href="#build">向下滚动 / 进入完整作品集 ↓</a>
+  </div>
+
+  <p class="reel-hint">DRAG · SWIPE 转向　/　向下滚动进入作品集 ↓</p>
+  <div class="reel-ctrl">
+    <button type="button" id="reelPrev" aria-label="上一张">‹</button>
+    <span class="reel-idx" id="reelIdx">01 / 16</span>
+    <button type="button" id="reelNext" aria-label="下一张">›</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     单页导航：Build / Learn / Cases / Contact 全部页内锚点
+     ============================================================ -->
+<header class="avi-nav">
+  <div class="avi-nav-l">
+    <a class="avi-wordmark" href="#top" aria-label="韩金首页">Han.</a>
+    <span class="avi-slash">/</span>
+    <a class="avi-on" href="#build" data-nav>Build</a>
+    <span class="avi-slash">/</span>
+    <a href="#learn" data-nav>Learn</a>
+    <span class="avi-slash">/</span>
+    <a href="#cases" data-nav>Cases</a>
+  </div>
+  <div class="avi-nav-r">
+    <a href="#contact" data-nav>Contact</a>
+    <span class="avi-slash">/</span>
+    <a class="intro-replay" href="?intro=1" title="重新播放发牌开场">重看开场 ↺</a>
+  </div>
+</header>
+
+<main id="top" class="merged-main" tabindex="-1">
+
+  <!-- ===================== BUILD（去掉与开场重复的 Hero / brief） ===================== -->
+  <section class="avi-worked" id="build" aria-label="合作过">
+    <p class="avi-kicker avi-rise">WORKED WITH / 合作过</p>
+    <div class="avi-logos">
+      <div class="avi-logo avi-rise"><span class="avi-logo-mark">🐾</span>派星人 PET STAR<span class="avi-badge">4 店</span></div>
+      <div class="avi-logo avi-rise" style="--i:1"><span class="avi-logo-mark">◈</span>悖论矩阵</div>
+      <div class="avi-logo avi-rise" style="--i:2"><span class="avi-logo-mark">▲</span>火山引擎<span class="avi-badge">AGENT</span></div>
+    </div>
+  </section>
+
+  <section class="avi-stats" aria-label="数据">
+    <div class="avi-stat avi-rise"><b data-count="10000" data-suffix="+">0</b><span>服务商家</span></div>
+    <div class="avi-stat avi-rise" style="--i:1"><b data-count="4" data-suffix=" 家">0</b><span>连锁宠物门店一线</span></div>
+    <div class="avi-stat avi-rise" style="--i:2"><b data-count="21" data-suffix="">0</b><span>AI 项目 / 交付节点</span></div>
+    <div class="avi-stat avi-rise" style="--i:3"><b data-count="1" data-suffix=" 万张/日">0</b><span>AIGC 电商图产能</span></div>
+  </section>
+
+  <section class="avi-sec" id="shipped">
+    <h2 class="avi-sec-h avi-rise">把东西做上线。</h2>
+    <p class="avi-sec-note avi-rise">不是演示，是可核验的交付记录：对方想要什么、我具体做了什么、最后发生了什么。</p>
+
+    <div class="avi-job avi-rise">
+      <div class="avi-job-meta">2026.07 — 至今<b>中天新地 · 企业 AI</b>AI 产品经理 / AI 团队负责人</div>
+      <div class="avi-job-body">
+        <h3>带团队把企业 AI 从需求推到流程落地</h3>
+        <p>最近任职 AI 团队负责人，带 2 名成员，负责业务需求拆解、项目立项、关键节点设计、优先级与进度管理，协调业务方与外部技术伙伴推进交付。两个月内统筹纳管 21 个 AI 项目、拆解 48 个交付节点，覆盖 O2O 运营、门店补货、招商线索与企业协同；主导自研 Harness 与跨系统自动化，与美团合作落地万家商户 AI 运营系统，推动项目完成端到端联调并进入验收。</p>
+        <div class="avi-chips"><span class="avi-chip">AI 团队负责人</span><span class="avi-chip">自研 Harness</span><span class="avi-chip">Agent 工作流</span><span class="avi-chip">Python / RPA</span><span class="avi-chip">企业 AI 转型</span></div>
+        <div class="avi-job-stat">
+          <div><b>21</b><span>统筹 AI 项目</span></div>
+          <div><b>48</b><span>拆解交付节点</span></div>
+          <div><b>2 人</b><span>带领团队规模</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="avi-job avi-rise">
+      <div class="avi-job-meta">2023 — 2025<b>派星人 · 连锁宠物</b>资深 AI 产品经理 / 合伙人</div>
+      <div class="avi-job-body">
+        <h3>宠物连锁门店 AI SCRM 与复购增长</h3>
+        <p>作为 4 家连锁宠物门店合伙人之一，主导 AI SCRM 从 0 到 1：宠物档案、疫苗节点、库存、合同、销售任务与经营看板，接入飞书自建应用，让客户信息从微信备注转向结构化数据 + AI 任务驱动。服务约 30 人团队，首版 MVP 约 3 天、核心版本约 10 天交付上线。</p>
+        <div class="avi-chips"><span class="avi-chip">飞书多维表格</span><span class="avi-chip">Coze Agent</span><span class="avi-chip">AI API</span><span class="avi-chip">Web/H5</span><span class="avi-chip">云服务器</span></div>
+        <div class="avi-job-stat">
+          <div><b>200+</b><span>已成交会员客户</span></div>
+          <div><b>约 70%</b><span>活动成交唤醒</span></div>
+          <div><b>约 30%</b><span>估算月营收提升</span></div>
+          <div><b>3 天</b><span>MVP 交付</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="avi-job avi-rise">
+      <div class="avi-job-meta">2025 — 至今<b>火山引擎</b>Agent 开发者社区讲师</div>
+      <div class="avi-job-body">
+        <h3>把 Agent 讲给真实业务团队听</h3>
+        <p>围绕 Agent、飞书 CLI、AI Coding 与工作流闭环做线下分享，把复杂工具链拆成业务团队可理解、可执行、可复用的方法。3–4 场分享，单场约 50 人。</p>
+        <div class="avi-chips"><span class="avi-chip">Agent 工作流</span><span class="avi-chip">AI Coding</span><span class="avi-chip">企业 AI 转型</span></div>
+      </div>
+    </div>
+
+    <div class="avi-job avi-rise">
+      <div class="avi-job-meta">2023 — 2025<b>丛砚文化 / 连接赋能</b>创始人 · 新媒体运营</div>
+      <div class="avi-job-body">
+        <h3>从 0 到 1 搭账号，也搭获客链路</h3>
+        <p>做新媒体代运营与企业账号冷启动，跑通从内容生产、投流线索承接、私域导流到门店转化的完整链路——为后来的 AI 客服与线索自动化提供了真实业务场景。</p>
+        <div class="avi-chips"><span class="avi-chip">小红书</span><span class="avi-chip">抖音</span><span class="avi-chip">直播</span><span class="avi-chip">私域转化</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LEARN：合作实录 / 数字 / 合作方式 / 流程，吸收自 brands.html
+       ============================================================ -->
+  <section class="learn-intro avi-sec" id="learn" aria-labelledby="learn-title">
+    <p class="avi-kicker avi-rise">LEARN: BRAND RECORD · 2023—2026</p>
+    <h2 class="avi-sec-h avi-rise" id="learn-title">把结果<br>留在现场。</h2>
+    <p class="avi-sec-note avi-rise">不是演示，是可复核的交付记录：对方想要什么、我具体做了什么、最后发生了什么。数字来自简历、交付记录与门店经营数据；受保密约束，部分项目不展示客户名称、后台与演示材料。</p>
+    <div class="learn-quickstats avi-rise">
+      <span><b>10000+</b> 服务商家</span>
+      <span><b>4 家</b> 连锁门店</span>
+      <span><b>21 / 48</b> 项目 / 节点</span>
+      <span><b>300+ 条</b> AI 客服日均消息</span>
+    </div>
+  </section>
+
+  <section class="learn-wrap" aria-label="合作实录卡片">
+    <section class="deck-sec" aria-labelledby="deck-title">
+      <div class="deck-head">
+        <div>
+          <p class="sec-kicker">01 / SELECTED RECORDS</p>
+          <h2 id="deck-title">六次合作，<br>六段现场</h2>
+        </div>
+        <p class="deck-hint">点击箭头、左右滑动，或用键盘左右键。每张卡片都按「诉求 / 我做的 / 结果」记录，不做脱离业务的数字包装。</p>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck" id="brandDeck" tabindex="0" role="region" aria-roledescription="轮播" aria-label="合作项目卡片，共 6 张">
+
+          <article class="brand-card" role="group" aria-roledescription="幻灯片" aria-label="1 / 6 · PET STAR 派星人宠物">
+            <header class="bc-head">
+              <div class="bc-brand"><b>PET STAR</b><span>派星人宠物 · 连锁门店</span></div>
+              <span class="bc-period">2023.10 — 2025.10</span>
+            </header>
+            <div class="bc-grid">
+              <figure class="bc-media">
+                <img src="./assets/store-paixingren.webp" alt="派星人宠物门店内部，整面活体猫舍舱墙，顾客正在看猫，货架陈列宠物粮食与用品" width="1280" height="720" decoding="async">
+                <figcaption>门店现场 · 成都</figcaption>
+              </figure>
+              <div class="bc-body">
+                <dl class="bc-story">
+                  <div><dt>诉求</dt><dd>4 家门店的客户、合同、库存与活体调度散在微信和纸面里，销售交接依赖个人记忆，客户资产容易随人员更替流失。</dd></div>
+                  <div><dt>我做的</dt><dd>从字段与数据关系开始，搭 ERP/CRM、合同协同、AI SCRM 与复购任务，接入老板端、销售端和飞书入口，并跟完门店培训与迭代。</dd></div>
+                  <div><dt>结果</dt><dd>200+ 成交会员进入结构化档案；首版 MVP 3 天完成、核心版 10 天上线；活动唤醒约 70%，带动门店月营收提升约 30%。</dd></div>
+                </dl>
+                <ul class="bc-tags"><li>4 家门店</li><li>约 30 人团队</li><li>飞书自建应用</li><li>门店培训与迭代</li></ul>
+                <ul class="bc-metrics">
+                  <li><b>4 家</b><span>门店数字化</span></li>
+                  <li><b>200+</b><span>成交会员</span></li>
+                  <li><b>3 天</b><span>首版 MVP</span></li>
+                  <li><b>约 +30%</b><span>月营收提升</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="brand-card" role="group" aria-roledescription="幻灯片" aria-label="2 / 6 · PET STAR AI 客服与 RPA">
+            <header class="bc-head">
+              <div class="bc-brand"><b>PET STAR</b><span>24 小时 AI 客服与 RPA</span></div>
+              <span class="bc-period">2025.04 — 2025.12</span>
+            </header>
+            <div class="bc-grid">
+              <figure class="bc-media">
+                <img src="./assets/pet-grooming.webp" alt="金毛犬在门店接受剃毛洗护，宠物到店服务是顾客信任链路的起点" width="900" height="506" decoding="async">
+                <figcaption>门店美容区 · 现场</figcaption>
+              </figure>
+              <div class="bc-body">
+                <dl class="bc-story">
+                  <div><dt>诉求</dt><dd>小红书、抖音和直播咨询分散在多平台，人工客服容易漏回、超时，影响经营分与投流线索承接。</dd></div>
+                  <div><dt>我做的</dt><dd>用影刀 RPA 监听后台消息，Python 调用 Coze Agent 生成标准回复再自动回填；复杂沟通与情绪判断仍交给销售。</dd></div>
+                  <div><dt>结果</dt><dd>2025 年 4 月上线并持续运行至年底，日均处理约 300+ 条消息，显著降低漏回与超时，节省约 1 名全职客服人力。</dd></div>
+                </dl>
+                <ul class="bc-tags"><li>消息监听</li><li>内容识别</li><li>AI 回复</li><li>自动回填</li></ul>
+                <ul class="bc-metrics">
+                  <li><b>24 小时</b><span>自动承接</span></li>
+                  <li><b>300+</b><span>日均消息</span></li>
+                  <li><b>约 1 人</b><span>节省客服人力</span></li>
+                  <li><b>多平台</b><span>小红书 / 抖音</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="brand-card" role="group" aria-roledescription="幻灯片" aria-label="3 / 6 · 美团闪购万家商户 AI 运营系统">
+            <header class="bc-head">
+              <div class="bc-brand"><b>MEITUAN · HARNESS</b><span>美团闪购万家商户 AI 运营系统</span></div>
+              <span class="bc-period">2026.07 — 至今</span>
+            </header>
+            <div class="bc-grid">
+              <div class="bc-media bc-plate" aria-hidden="true">
+                <span class="bc-plate-k">SELF-BUILT HARNESS</span>
+                <span class="bc-plate-t">微信一句话<br>→ 跨系统执行</span>
+                <span class="bc-plate-n">言出法随 · 商品 · 后台 · 校验 · 回写</span>
+              </div>
+              <div class="bc-body">
+                <dl class="bc-story">
+                  <div><dt>诉求</dt><dd>美团闪购商户在线上平台反复上下架商品，操作重复、响应慢，需要一个从微信一句话直达执行的入口。</dd></div>
+                  <div><dt>我做的</dt><dd>与美团合作，主导自研 Harness，把微信端一句话拆成跨系统任务，串起商品、后台与结果校验，验证运行稳定并完成核心数据握手与原型设计；同时用 AIGC 批量生产商品图与素材。</dd></div>
+                  <div><dt>结果</dt><dd>共创业界首个 AI 自动运营系统，实现「言出法随」，万户门店后台解决方案落地、服务上万家美团闪购商家；AIGC 单天产出 1 万张以上；两个月内统筹 21 个 AI 项目、拆解 48 个交付节点。</dd></div>
+                </dl>
+                <ul class="bc-tags"><li>美团合作</li><li>自研 Harness</li><li>跨系统任务</li><li>AIGC 商品图</li><li>结果校验</li></ul>
+                <p class="bc-caveat">受合作方保密约束，不展示合作主体以外的后台与演示材料；此处仅按公开简历口径描述方法与结果。</p>
+                <ul class="bc-metrics">
+                  <li><b>10000+</b><span>服务商家</span></li>
+                  <li><b>1 万张/日</b><span>AIGC 电商图</span></li>
+                  <li><b>21</b><span>AI 项目</span></li>
+                  <li><b>48</b><span>交付节点</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="brand-card" role="group" aria-roledescription="幻灯片" aria-label="4 / 6 · 来的网 AI">
+            <header class="bc-head">
+              <div class="bc-brand"><b>LAIDEWANG AI</b><span>来的网 AI · 独立产品</span></div>
+              <span class="bc-period">2026.10 — 至今</span>
+            </header>
+            <div class="bc-grid">
+              <div class="bc-media bc-plate bc-plate-paper" aria-hidden="true">
+                <span class="bc-plate-k">0 → 1</span>
+                <span class="bc-plate-t">来的网 AI<br>一键图文</span>
+                <span class="bc-plate-n">产品 · 技术 · 上线 · 推广</span>
+              </div>
+              <div class="bc-body">
+                <dl class="bc-story">
+                  <div><dt>诉求</dt><dd>小型精品门店主理人缺少设计与内容生产能力，从选题到小红书图文成片的链路长、重复操作多。</dd></div>
+                  <div><dt>我做的</dt><dd>一个人完成产品策划、技术实现与上线，把 img2 图像生成与图文创作整合成一键生成工具，并负责市场推广。</dd></div>
+                  <div><dt>结果</dt><dd>30 天网站用户破万，跑通产品、技术与市场推广闭环，成为可复用的独立产品样本。</dd></div>
+                </dl>
+                <ul class="bc-tags"><li>产品策划</li><li>技术实现</li><li>Web 上线</li><li>市场推广</li></ul>
+                <ul class="bc-metrics">
+                  <li><b>30 天</b><span>用户破万</span></li>
+                  <li><b>10000+</b><span>网站用户</span></li>
+                  <li><b>1 人</b><span>独立完成</span></li>
+                  <li><b>0→1</b><span>全链路</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="brand-card" role="group" aria-roledescription="幻灯片" aria-label="5 / 6 · 火山引擎 Agent 开发者社区">
+            <header class="bc-head">
+              <div class="bc-brand"><b>AGENT COMMUNITY</b><span>火山引擎 Agent 开发者社区 · 讲师</span></div>
+              <span class="bc-period">2025.12 — 至今</span>
+            </header>
+            <div class="bc-grid">
+              <figure class="bc-media">
+                <img src="./assets/speaking/talk-05.webp" alt="韩金手持麦克风站在投影屏前主讲，讲透业务落地" width="800" height="533" decoding="async">
+                <figcaption>社区分享 · 北京</figcaption>
+              </figure>
+              <div class="bc-body">
+                <dl class="bc-story">
+                  <div><dt>诉求</dt><dd>开发者和业务团队想用 Agent，但常常停在演示，不知道怎么接进真实流程、怎么保留人工确认。</dd></div>
+                  <div><dt>我做的</dt><dd>围绕 Agent、飞书 CLI、AI Coding 与工作流闭环做线下分享，把工具链拆成业务团队能执行的动作。</dd></div>
+                  <div><dt>结果</dt><dd>完成 3–4 场线下分享，单场听众约 50 人，形成公开可查的分享记录与对外表达能力。</dd></div>
+                </dl>
+                <ul class="bc-tags"><li>需求拆解</li><li>工具选型</li><li>Agent 流程</li><li>人工审核与回写</li></ul>
+                <ul class="bc-metrics">
+                  <li><b>3–4 场</b><span>线下分享</span></li>
+                  <li><b>约 50 人</b><span>单场听众</span></li>
+                  <li><b>4 类</b><span>分享主题</span></li>
+                  <li><b>公开</b><span>社区记录</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="brand-card" role="group" aria-roledescription="幻灯片" aria-label="6 / 6 · 悖论矩阵">
+            <header class="bc-head">
+              <div class="bc-brand"><b>BEILUN MATRIX</b><span>悖论矩阵 · 企业 AI 服务官网</span></div>
+              <span class="bc-period">进行中</span>
+            </header>
+            <div class="bc-grid">
+              <figure class="bc-media">
+                <img src="./assets/work-beilun.webp" alt="悖论矩阵企业 AI 服务官网首屏实拍，深色空间背景与 AI 增收方案文案" width="1200" height="750" decoding="async">
+                <figcaption>线上页面实拍 · beilunjuzhen.cn</figcaption>
+              </figure>
+              <div class="bc-body">
+                <dl class="bc-story">
+                  <div><dt>诉求</dt><dd>企业经营者需要把 AI 增收从概念变成可诊断、可执行的入口，而不是一页工具清单。</dd></div>
+                  <div><dt>我做的</dt><dd>策划并上线企业 AI 服务官网，把服务说明、案例表达与合作咨询放在同一条路径上。</dd></div>
+                  <div><dt>结果</dt><dd>官网已公开上线，成为对外合作与项目咨询的入口，持续承接企业侧的 AI 诊断与项目沟通。</dd></div>
+                </dl>
+                <ul class="bc-tags"><li>服务说明</li><li>案例表达</li><li>合作咨询</li></ul>
+                <ul class="bc-metrics">
+                  <li><b>LIVE</b><span>公开上线</span></li>
+                  <li><b>B2B</b><span>企业服务</span></li>
+                  <li><b>1 个</b><span>对外入口</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <button class="deck-btn" id="deckPrev" type="button" aria-label="上一个合作" aria-controls="brandDeck">←</button>
+        <button class="deck-btn" id="deckNext" type="button" aria-label="下一个合作" aria-controls="brandDeck">→</button>
+        <div class="deck-dots" id="deckDots" aria-label="合作项目分页">
+          <button type="button" aria-label="查看第 1 个合作：PET STAR 派星人宠物" aria-current="true"></button>
+          <button type="button" aria-label="查看第 2 个合作：PET STAR AI 客服"></button>
+          <button type="button" aria-label="查看第 3 个合作：美团闪购万家商户 AI 运营系统"></button>
+          <button type="button" aria-label="查看第 4 个合作：来的网 AI"></button>
+          <button type="button" aria-label="查看第 5 个合作：火山引擎 Agent 开发者社区"></button>
+          <button type="button" aria-label="查看第 6 个合作：悖论矩阵"></button>
+        </div>
+        <span class="deck-count" id="deckStatus" aria-live="polite" aria-atomic="true">01 / 06</span>
+      </div>
+    </section>
+
+    <section class="numbers-sec" aria-labelledby="numbers-title">
+      <div class="sec-heading">
+        <p class="sec-kicker">02 / THE NUMBERS</p>
+        <h2 id="numbers-title">把结果<br>留在现场。</h2>
+      </div>
+      <div class="num-grid">
+        <div><b>10000+</b><span>服务商家</span></div>
+        <div><b>4 家</b><span>宠物连锁门店</span></div>
+        <div><b>21 / 48</b><span>AI 项目 / 交付节点</span></div>
+        <div><b>约 30%</b><span>门店月营收提升</span></div>
+        <div><b>1 万张 / 日</b><span>AIGC 电商图产能</span></div>
+        <div><b>300+ 条</b><span>AI 客服日处理消息</span></div>
+      </div>
+      <figure class="numbers-photo">
+        <img src="./assets/speaking/talk-03.webp" alt="Agent 开发者社群线下大合影" width="800" height="533" loading="lazy" decoding="async">
+        <figcaption>火山引擎 Agent 开发者社区 · 北京 · 与开发者和业务团队现场交流</figcaption>
+      </figure>
+      <p class="brands-note">累计数字按简历与项目记录整理，口径是「服务商家数 / 门店数 / 项目与节点数 / 门店经营数据」。不把平台后台截图当作个人成果展示。</p>
+    </section>
+
+    <section class="stack-sec" aria-labelledby="stack-title">
+      <div class="sec-heading">
+        <p class="sec-kicker">03 / TOOLS & STAGE</p>
+        <h2 id="stack-title">手里的工具，<br>和站过的舞台。</h2>
+      </div>
+      <div class="stack-grid">
+        <article class="stack-card">
+          <h3>AI Coding</h3>
+          <p>把需求快速变成可运行原型与自动化脚本。</p>
+          <div class="stack-tags"><span>Codex</span><span>Claude Code</span><span>Cursor</span></div>
+        </article>
+        <article class="stack-card">
+          <h3>Agent 与模型</h3>
+          <p>组织检索、工具调用、人工确认与结果回写。</p>
+          <div class="stack-tags"><span>Coze</span><span>LLM API</span><span>Tool Use</span><span>Function Calling</span><span>RAG</span><span>Agent Loop</span></div>
+        </article>
+        <article class="stack-card">
+          <h3>自动化与开发</h3>
+          <p>从字段设计到接口集成、部署与迭代。</p>
+          <div class="stack-tags"><span>Python</span><span>影刀 RPA</span><span>飞书多维表格 / 审批 / 自建应用</span><span>Web / H5</span><span>云服务器</span></div>
+        </article>
+      </div>
+      <div class="stage-grid">
+        <article class="stage-card">
+          <span class="stage-k">内容影响力</span>
+          <b>800+</b>
+          <p>长期运营 AI 垂类内容账号，围绕 AI 产品、Agent、AI Coding 与企业落地输出内容。2025 年初作品获平台推荐，单条带来 800+ 涨粉，并转化为工作流咨询与项目机会。</p>
+        </article>
+        <article class="stage-card">
+          <span class="stage-k">公开舞台</span>
+          <b>3–4 场</b>
+          <p>火山引擎 Agent 开发者社区讲师 / 分享嘉宾，单场约 50 人；参与火山引擎 FORCE 原动力大会现场项目讲解；混沌学院 AI 创新院先锋嘉宾，围绕企业 AI 转型与个人 AI 生产力交流分享。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="formats-sec" aria-labelledby="formats-title">
+      <div class="sec-heading">
+        <p class="sec-kicker">04 / HOW WE CAN WORK</p>
+        <h2 id="formats-title">四种<br>合作方式</h2>
+      </div>
+      <div class="format-grid">
+        <article><span>01</span><div><h3>企业 AI 转型顾问</h3><p>业务诊断、路线图、试点选择与验收标准；从经营问题倒推系统，而不是从工具清单出发。</p></div></article>
+        <article><span>02</span><div><h3>FDE 驻场交付</h3><p>进入业务现场，和销售、运营、技术一起，把 Agent、RPA 与飞书接进现有系统，保留人工确认与异常追踪。</p></div></article>
+        <article><span>03</span><div><h3>企业 AI 训练营</h3><p>Agent、AI Coding、飞书与 RPA 的实操课，按团队真实流程做练习，课后能直接用在岗位上。</p></div></article>
+        <article><span>04</span><div><h3>内容与增长系统</h3><p>AIGC 电商图、独立站、线索承接与私域转化，把内容生产、投放承接与门店转化连成一条链路。</p></div></article>
+      </div>
+    </section>
+
+    <section class="how-sec" aria-labelledby="how-title">
+      <div class="sec-heading">
+        <p class="sec-kicker">05 / PROCESS</p>
+        <h2 id="how-title">怎么<br>开始</h2>
+      </div>
+      <ol class="how-list">
+        <li><b>01</b><h3>业务诊断</h3><p>一次深访加流程梳理，找到值得自动化、能被验证的环节。</p></li>
+        <li><b>02</b><h3>试点方案</h3><p>PRD、原型、字段、接口与验收指标一起定，先做最小闭环。</p></li>
+        <li><b>03</b><h3>联调上线</h3><p>Agent、RPA、飞书与业务 API 组合，保留人工确认与异常追踪。</p></li>
+        <li><b>04</b><h3>培训迭代</h3><p>门店与团队培训，按任务成功率、人效与 ROI 复盘，再规模化。</p></li>
+      </ol>
+      <div class="included">
+        <p class="sec-kicker">INCLUDED / 每个项目包含</p>
+        <ul>
+          <li>业务诊断记录与路线图</li>
+          <li>PRD、原型与验收指标</li>
+          <li>Agent / RPA / 飞书联调上线</li>
+          <li>门店与团队培训</li>
+          <li>上线后复盘与迭代清单</li>
+        </ul>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================
+       CASES：8 个案例页内折叠展开，不再跳子页面
+       ============================================================ -->
+  <section class="cases-wrap" id="cases" aria-labelledby="cases-title">
+    <div class="avi-sec">
+      <p class="avi-kicker avi-rise">CASES: OPEN IN PLACE</p>
+      <h2 class="avi-sec-h avi-rise" id="cases-title">案例都在这一页。</h2>
+      <p class="avi-sec-note avi-rise">点开任一条，按「诉求 / 我做的 / 结果 / 边界」读完整脉络。没有提供的指标不编造，保留原有诚实口径。</p>
+    </div>
+
+    <div class="case-folds">
+      <details class="case-fold" id="case-pet-scrm">
+        <summary data-cursor="展开"><span class="cf-num">CASE 01</span><h3>宠物 SCRM 与复购增长</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>4 家门店的客户、合同、库存与活体调度散在微信和纸面里，销售交接依赖记忆。</dd></div>
+            <div><dt>我做的</dt><dd>从字段与数据关系开始，搭 ERP/CRM、合同协同、AI SCRM 与复购任务，接入飞书入口，跟完门店培训与迭代。</dd></div>
+            <div><dt>结果</dt><dd>200+ 成交会员进入结构化档案；MVP 3 天、核心版 10 天上线；活动唤醒约 70%，月营收估算提升约 30%。</dd></div>
+            <div><dt>边界</dt><dd>「约 30%」为估算口径，不把平台后台截图当个人成果展示。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>飞书自建应用</span><span>Coze Agent</span><span>4 家门店</span><span>200+ 会员</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-ai-service">
+        <summary data-cursor="展开"><span class="cf-num">CASE 02</span><h3>24 小时 AI 客服与 RPA</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>小红书、抖音和直播咨询分散，人工客服容易漏回、超时，影响经营分与投流承接。</dd></div>
+            <div><dt>我做的</dt><dd>影刀 RPA 监听后台消息，Python 调 Coze Agent 生成标准回复并自动回填；复杂沟通仍交销售。</dd></div>
+            <div><dt>结果</dt><dd>2025 年 4 月上线并运行至年底，日均 300+ 条消息，节省约 1 名全职客服人力。</dd></div>
+            <div><dt>边界</dt><dd>复杂情绪与成交判断保留人工，不宣称全自动无人值守。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>影刀 RPA</span><span>Coze Agent</span><span>300+ 条/日</span><span>省 1 人</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-feishu-erp">
+        <summary data-cursor="展开"><span class="cf-num">CASE 03</span><h3>飞书 ERP / CRM 与合同协同</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>客户、合同、库存与活体调度缺少统一数据入口，跨岗位协作靠口头和表格。</dd></div>
+            <div><dt>我做的</dt><dd>把客户资产、合同节点、库存与调度沉淀进飞书多维表格与自建应用，按角色拆老板端与销售端。</dd></div>
+            <div><dt>结果</dt><dd>客户信息从微信备注转为结构化数据 + AI 任务驱动，成为后续 SCRM 与复购系统的数据底座。</dd></div>
+            <div><dt>边界</dt><dd>早期基础系统，不单独包装成独立 ROI 数字。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>飞书多维表格</span><span>自建应用</span><span>合同协同</span><span>库存调度</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-ai-recruiting">
+        <summary data-cursor="展开"><span class="cf-num">CASE 04</span><h3>全自动 AI 招聘与 HR 关键节点接管</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>简历筛选、人选信息整理和首轮主动沟通占据大量重复时间。</dd></div>
+            <div><dt>我做的</dt><dd>把简历筛选、人选分析、主动沟通串成自动化流程，在关键判断、复杂疑问和敏感沟通节点交回 HR。</dd></div>
+            <div><dt>结果</dt><dd>系统已在企业内部落地；Agent 承担高频重复动作，HR 保留最终判断与候选人体验。</dd></div>
+            <div><dt>边界</dt><dd>材料未提供处理量、准确率、回复率、到面率或节省时长，因此不填写这些数字。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>简历筛选</span><span>人选分析</span><span>主动沟通</span><span>Human in the loop</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-lead-routing">
+        <summary data-cursor="展开"><span class="cf-num">CASE 05</span><h3>招商线索智能处理与通话转写闭环</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>招商通话录音是非结构化数据，有效线索、沟通内容与后续动作难以对应。</dd></div>
+            <div><dt>我做的</dt><dd>推动录音采集、有效性识别、AI 转写、线索匹配、精准回写与异常追踪，串成可追溯数据链路。</dd></div>
+            <div><dt>结果</dt><dd>通话内容可查询、可分析、可复盘；异常记录可被定位并人工补处理。</dd></div>
+            <div><dt>边界</dt><dd>材料未提供转写准确率、有效线索率、转化率或处理时长，不延伸推断。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>AI 转写</span><span>线索匹配</span><span>精准回写</span><span>异常追踪</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-replenishment">
+        <summary data-cursor="展开"><span class="cf-num">CASE 06</span><h3>门店补货流程工程化与 T+2 订货</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>补货依赖取数、制表、下单和日报采集的人工衔接，策略调整靠感觉难以比较。</dd></div>
+            <div><dt>我做的</dt><dd>Python 处理数据、RPA 连接系统操作，把数据获取、订货表生成、T+2 订货与日报采集接成工作流。</dd></div>
+            <div><dt>结果</dt><dd>补货从个人经验转为可复用、可观察、可校准的流程；新旧策略对照用于下一轮规则调整。</dd></div>
+            <div><dt>边界</dt><dd>材料未提供缺货率、库存周转或节省时长；异常商品与临时变化仍由门店复核。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>Python</span><span>RPA</span><span>T+2 订货</span><span>策略对照</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-laide-ai">
+        <summary data-cursor="展开"><span class="cf-num">CASE 07</span><h3>来的网 AI · 门店主理人图文内容工具</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>小型精品门店主理人有内容需求，但选题、文案、图片和排版工具链分散。</dd></div>
+            <div><dt>我做的</dt><dd>独立负责产品策划、技术实现与市场推广，把 img2 图像生成与图文创作整合为一键生成工具。</dd></div>
+            <div><dt>结果</dt><dd>30 天网站用户破万，跑通产品、技术、上线与推广的 0→1 闭环。</dd></div>
+            <div><dt>边界</dt><dd>「用户破万」指网站用户规模，不等同活跃、付费或留存用户；发布前仍需人工核对事实与品牌。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>独立产品</span><span>img2</span><span>图文创作</span><span>30 天破万</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-meituan-harness">
+        <summary data-cursor="展开"><span class="cf-num">CASE 08</span><h3>美团闪购万家商户 AI 运营系统 · 自研 Harness</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>美团闪购商户需要在微信端用一句话完成商品上下架等运营动作，把重复、慢响应的操作变成直达执行的入口。</dd></div>
+            <div><dt>我做的</dt><dd>与美团合作，主导自研 Harness 的关键执行架构与多系统协同，把一句话拆成跨系统任务，串起商品、后台、结果校验与回写；完成核心数据握手与原型设计，推动端到端联调进入验收。</dd></div>
+            <div><dt>结果</dt><dd>共创业界首个 AI 自动运营系统，实现「言出法随」；万户门店后台解决方案落地，服务上万家美团闪购商家，Harness 取得高时效、高精度效果。</dd></div>
+            <div><dt>边界</dt><dd>受合作方保密约束，不披露后台、演示材料与项目细节；此处仅按公开简历口径描述方法与结果，不延伸推断准确率或效率数字。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>美团合作</span><span>自研 Harness</span><span>跨系统协同</span><span>AIGC 商品图</span><span>结果校验</span></div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-pet-live">
+        <summary data-cursor="展开"><span class="cf-num">CASE 09</span><h3>宠物 AI 团播 · 从零搭一套无人值守直播间</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>背景</dt><dd>悖论矩阵旗下宠物品牌「派星人高端宠物（四小只）」要验证一条新路：用 AI 生成主角与动作视频，做无人值守的宠物团播。我参与方案编写与落地执行，把整套方法沉淀成《AI 落地：宠物团直播白皮书》。</dd></div>
+            <div><dt>我做的</dt><dd>用即梦做主角与场景合成、首尾帧生成呼吸/眨眼默认循环视频，再批量产出害羞、好奇、转圈、拜拜、打滚儿、装死等动作片段；剪映包装技能贴片与音效，抖音直播伴侣配中控台，把「送礼 → 触发对应动作视频」做成可复用指令，全程无人监管。</dd></div>
+            <div><dt>结果</dt><dd>新号第 3 天起号即可场观上万、同时在线数百；单场 1 小时 4.8 万人看过，8.2 小时场音浪收入 3,423、5.5 万人看过、新增粉丝 239；连续多场累计到 12.5 万人看过，峰值 1,300+ 在线。多账号复测数据可达，形成可交付的一站式定制方案。</dd></div>
+            <div><dt>方法资产</dt><dd>沉淀完整白皮书：主角/场景准备、场景图生成提示词、默认循环视频与动作视频提示词模板、剪映包装、直播伴侣与中控台配置、礼物触发规则。把「AI 内容生成 → 直播互动 → 礼物转化」串成闭环。</dd></div>
+            <div><dt>边界</dt><dd>直播收益与宠物形象、动画精美度强相关，非稳定保底；白皮书亦提示监管政策变化风险。此处数据为当时实测记录，不代表长期收益承诺。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>AI 直播</span><span>即梦首尾帧</span><span>剪映包装</span><span>直播伴侣中控台</span><span>礼物触发</span><span>完整 SOP 白皮书</span></div>
+          <div class="cf-gallery">
+            <figure><img src="./assets/live-room.webp" alt="宠物 AI 直播画面：小狗戴帽子出镜，直播间有礼物特效与观众互动" width="868" height="786" loading="lazy" decoding="async"><figcaption>01 / 直播画面 · 宠物出镜 + 礼物特效</figcaption></figure>
+            <figure><img src="./assets/live-pet-hero.webp" alt="作为直播主角原型之一的边牧宠物照，草地与蓝天背景" width="900" height="839" loading="lazy" decoding="async"><figcaption>02 / 主角原型 · 出镜宠物素材</figcaption></figure>
+            <figure><img src="./assets/live-data.webp" alt="宠物直播间数据战报：场观、音浪、趋势曲线与四只小狗的直播画面" width="1100" height="583" loading="lazy" decoding="async"><figcaption>03 / 单场战报 · 4.8 万人看过</figcaption></figure>
+            <figure><img src="./assets/live-console.webp" alt="抖音直播伴侣与中控台配置界面，画面中四只小狗正在直播" width="1100" height="753" loading="lazy" decoding="async"><figcaption>04 / 中控台 · 礼物触发动作指令</figcaption></figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="case-fold" id="case-wecom-agent">
+        <summary data-cursor="展开"><span class="cf-num">CASE 10</span><h3>企业微信 × 第三方 Agent · 聊天记录智能留存</h3><span class="cf-open">+</span></summary>
+        <div class="case-fold-body">
+          <dl class="cf-story">
+            <div><dt>诉求</dt><dd>企业与用户的沟通散落在企业微信聊天里，客户信息、需求与承诺全靠人工翻记录，既留不住也难复用。</dd></div>
+            <div><dt>我做的</dt><dd>通过第三方 Agent 与企业微信打通，智能识别用户与企业微信人员的聊天记录，对关键信息做自动归类与结构化，把对话转成可检索、可追溯的数据资产，完成全自动数据留存。</dd></div>
+            <div><dt>价值</dt><dd>把「聊完就散」的会话沉淀成持续可用的客户数据，减少人工记录与遗漏，让后续跟进、复盘与交接有据可依。</dd></div>
+            <div><dt>边界</dt><dd>涉及企业会话数据，具体接入方式、字段口径与部署范围按合作方约束不展开；此处仅描述方法与能力边界。</dd></div>
+          </dl>
+          <div class="cf-tags"><span>企业微信</span><span>第三方 Agent 集成</span><span>会话智能识别</span><span>数据结构化</span><span>全自动留存</span></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="avi-end" id="contact">
+    <h2 class="avi-rise">Have something to build?</h2>
+    <p class="avi-rise" style="margin-top:18px;color:var(--avi-soft);font-size:14px">从一句 brief 开始。所有内容都在这一页，不用再来回点子页面。</p>
+    <a class="avi-rise" data-cursor="写信" href="mailto:han714jin@gmail.com?subject=AI%20%E9%A1%B9%E7%9B%AE%E5%90%88%E4%BD%9C">Tell me about it&nbsp; ↑</a>
+  </section>
+
+  <footer class="avi-foot">
+    <span>HAN JIN · BUILD / LEARN / CASES · 单页版</span>
+    <span><a href="?intro=1">↺ 重看发牌开场</a> &nbsp;·&nbsp; <a href="./index-editorial.html">杂志风旧版 ↗</a> &nbsp;·&nbsp; <a href="./brands.html">合作实录独立页 ↗</a></span>
+  </footer>
+</main>
+
+<!-- 悬浮外链按钮：开场期间隐藏，进入页面后悬停/点击展开 -->
+<div class="fab" id="fab">
+  <div class="fab-links" id="fabLinks">
+    <div class="fab-face" aria-hidden="true">
+      <img src="./assets/avatar.jpg" alt="" width="480" height="480">
+      <span class="fab-face-txt"><b>韩金 HAN JIN</b><small>FDE · 企业 AI 转型顾问</small></span>
+    </div>
+    <a href="#shipped"><span class="ico">↘</span>履历与交付</a>
+    <a href="#cases"><span class="ico">↘</span>全部案例 · 页内展开</a>
+    <a href="#learn"><span class="ico">↘</span>合作实录</a>
+    <a href="https://www.beilunjuzhen.cn" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span>悖论矩阵 · 企业 AI 官网</a>
+    <a href="https://github.com/hanjin714" target="_blank" rel="noopener noreferrer"><span class="ico">G</span>GitHub · 公开代码</a>
+    <a href="https://m.zhipin.com/mpa/v3/html/resume/portfolio?id=.hPL-D" target="_blank" rel="noopener noreferrer"><span class="ico">B</span>BOSS 直聘 · 在线简历</a>
+    <a href="mailto:han714jin@gmail.com"><span class="ico">✉</span>邮箱联系</a>
+  </div>
+  <button class="fab-btn" id="fabBtn" aria-label="展开 LINKS 外部链接" aria-expanded="false" aria-controls="fabLinks">
+    <img class="fab-avatar" src="./assets/avatar.jpg" alt="" width="44" height="44" aria-hidden="true">
+    <span class="fab-plus"></span><span class="fab-txt">LINKS</span>
+  </button>
+</div>
+
+<script src="./avi.js" defer></script>
+<script src="./brands.js" defer></script>
+<script src="./reel.js" defer></script>
+<script src="./merged.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* ============================================================
+   FAB 头像增强（跨页共享）· 案例页 / brands 页统一悬浮头像按钮
+   目标：全站任一页面悬浮按钮都带真人头像，展开浮现外链
+   ============================================================ */
+.fab-btn{position:relative;width:68px;height:68px;gap:2px;overflow:visible}
+.fab-avatar{
+  width:32px;height:32px;border-radius:50%;object-fit:cover;
+  border:1.5px solid rgba(255,255,255,.85);filter:grayscale(.12);
+}
+.fab-btn .fab-txt{font-family:var(--pixel);font-size:6.5px;letter-spacing:.08em}
+.fab-btn .fab-plus{position:absolute;top:-3px;right:-3px;width:14px;height:14px;background:var(--accent);border-radius:50%;border:2px solid var(--paper);padding:3px}
+.fab-btn .fab-plus::before,.fab-btn .fab-plus::after{height:1.5px;background:#fff;top:50%}
+.fab:hover .fab-btn{transform:scale(1.08)}
+.fab-links a{font-size:13.5px;padding:13px 20px}
+.fab-links a:hover{transform:translateX(-4px)}
+@media(max-width:900px){.fab-btn{width:58px;height:58px}.fab-avatar{width:28px;height:28px}}

@@ -1,0 +1,189 @@
+/* ============================================================
+   REEL RING LOADER → 3D CAROUSEL HERO
+   忠实实现 avivashishta.com 博客：loader 与 hero 是同一场景的两个时刻
+   纯 CSS 3D + 原生 JS，无 WebGL / Three.js
+   ============================================================ */
+:root{
+  --reel-bg:#ffffff;
+  --reel-ink:#111110;
+  --reel-soft:#8b8982;
+  --reel-blue:#2f55ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body.reel-page{height:100%}
+body.reel-page{
+  background:var(--reel-bg);color:var(--reel-ink);
+  font-family:"Inter","Noto Sans SC",sans-serif;overflow:hidden;
+  -webkit-font-smoothing:antialiased;touch-action:pan-y;
+}
+body.reel-page ::selection{background:var(--reel-blue);color:#fff}
+
+/* ---------- Loader 白底（z 100，卡片在其上 z 101） ---------- */
+.reel-loader{
+  position:fixed;inset:0;z-index:100;background:#fff;
+  transition:opacity .9s linear,visibility .9s linear;
+}
+.reel-loader.reel-clear{opacity:0;visibility:hidden;pointer-events:none}
+.reel-loader-word{
+  position:absolute;top:28px;left:34px;font-family:var(--display-en);
+  font-size:22px;font-weight:700;letter-spacing:-.02em;
+  transition:transform 1s cubic-bezier(.5,0,.15,1),font-size 1s cubic-bezier(.5,0,.15,1),top 1s cubic-bezier(.5,0,.15,1),left 1s cubic-bezier(.5,0,.15,1);
+  transform-origin:top left;
+}
+.reel-loader-word.reel-fly{top:26px;left:34px;font-size:20px}
+.reel-loader-caption{
+  position:absolute;top:32px;right:34px;font-family:var(--mono);
+  font-size:10px;letter-spacing:.16em;color:var(--reel-soft);text-transform:uppercase;
+}
+/* 大号 mono 计数器（tabular numerals），每位数字独立滚轮 */
+.reel-counter{
+  position:absolute;right:34px;bottom:30px;display:flex;align-items:flex-end;gap:2px;
+  font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--reel-ink);
+}
+.reel-digit{display:block;height:1em;overflow:hidden;line-height:1}
+.reel-digit-col{display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,.9,.24,1)}
+.reel-digit-col span{display:block;height:1em;line-height:1}
+.reel-pct{font-size:.5em;color:var(--reel-soft);margin-left:6px;line-height:1.4}
+.reel-counter .reel-digit,.reel-pct{font-size:clamp(56px,9vw,120px)}
+.reel-scramble{position:absolute;left:34px;bottom:36px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--reel-soft);text-transform:uppercase}
+
+/* ---------- Skip 按钮（无障碍出口） ---------- */
+.reel-skip{
+  position:fixed;top:22px;right:50%;transform:translateX(50%);
+  z-index:130;border:1px solid var(--reel-ink);background:#fff;color:var(--reel-ink);
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:9px 16px;border-radius:999px;
+  cursor:pointer;opacity:0;transition:opacity .3s linear;
+}
+.reel-skip.reel-show{opacity:1}
+.reel-skip:hover{background:var(--reel-ink);color:#fff}
+
+/* ---------- 3D 舞台 + 环 ---------- */
+.reel-stage{
+  position:fixed;inset:0;z-index:101;
+  perspective:var(--reel-persp,1000px);
+  perspective-origin:var(--reel-pox,50%) 50%;
+  display:grid;place-items:center;
+  pointer-events:none;
+}
+.reel-ring{
+  position:relative;width:0;height:0;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--reel-tilt,-22deg)) rotateZ(var(--reel-roll,-20deg)) translateY(var(--reel-anchor,0px));
+  will-change:transform;
+}
+/* 卡片：JS 逐帧写 transform（依赖各自 angle + formation） */
+.reel-card{
+  position:absolute;left:0;top:0;
+  /* 横向案例卡：像一列缓慢转动的车轮，而不是竖版照片塔 */
+  width:300px;height:200px;
+  margin-left:-150px;margin-top:-100px;
+  border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,#eae5da,#d9d3c6);
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  box-shadow:0 18px 46px -18px rgba(0,0,0,.42);
+  will-change:transform,opacity;
+  pointer-events:auto;cursor:pointer;
+  opacity:0;
+}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+
+/* 信息卡：不是照片，用蓝/红强调做案例编号与结构摘要 */
+.reel-plate{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:16px 18px;background:#fbfaf6;color:var(--reel-ink);
+  border:1px solid rgba(17,17,16,.12);
+}
+.reel-card:nth-child(3n) .reel-plate{background:#f4f2ff;border-color:rgba(47,85,255,.28)}
+.reel-card:nth-child(4n) .reel-plate{background:#fff3f0;border-color:rgba(239,59,45,.25)}
+.rp-k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--reel-blue)}
+.reel-card:nth-child(4n) .rp-k{color:#ef3b2d}
+.rp-t{font-family:var(--display-en),"Noto Serif SC",serif;font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.rp-n{font-family:var(--mono);font-size:9px;line-height:1.55;letter-spacing:.02em;color:#77746d}
+.reel-card .reel-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:24px 14px 12px;
+  background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;
+  font-family:var(--mono);font-size:9px;line-height:1.5;letter-spacing:.04em;
+  opacity:0;transition:opacity .4s linear;
+}
+.reel-card .reel-cap b{display:block;font-family:var(--display-en);font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.reel-card.reel-front .reel-cap{opacity:1}
+.reel-card:not(.reel-front){pointer-events:none}
+
+/* ---------- 展开后的首页 chrome（header / headline / brief），与环重叠出现 ---------- */
+.reel-chrome{position:fixed;inset:0;z-index:102;pointer-events:none;opacity:0;transition:opacity .7s linear}
+.reel-chrome.reel-on{opacity:1;pointer-events:auto}
+.reel-header{
+  position:absolute;top:26px;left:34px;right:34px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:14px;
+}
+.reel-header .reel-word{font-family:var(--display-en);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.reel-header nav{display:flex;gap:18px;font-size:13px;color:#444}
+.reel-header nav a{border-bottom:1.5px solid transparent;padding-bottom:2px}
+.reel-header nav a:hover{color:var(--reel-ink);border-color:var(--reel-ink)}
+.reel-headline{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:56vw;max-width:56vw;
+  padding:36px 5vw 36px 6vw;
+  /* 白色羽化托底：中间纯白保证标题可读，上下左右四边都柔和渐隐融入白底，
+     不再有矩形硬切割线（旧的 90deg 线性渐变只羽化了右边，上下边是硬切，很扎眼）。 */
+  background:radial-gradient(ellipse 88% 76% at 30% 50%,
+    rgba(255,255,255,1) 0%,
+    rgba(255,255,255,1) 44%,
+    rgba(255,255,255,.9) 60%,
+    rgba(255,255,255,.5) 76%,
+    rgba(255,255,255,0) 100%);
+}
+.reel-headline .avi-kicker{color:#555}
+.reel-headline h2{
+  font-family:var(--display-en),"Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(40px,5.4vw,80px);line-height:1.05;letter-spacing:-.04em;margin:18px 0;
+}
+.reel-headline h2 .avi-ul{position:relative;white-space:nowrap}
+.reel-headline h2 .avi-ul::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:var(--reel-blue);border-radius:2px}
+.reel-headline p{font-size:14px;line-height:1.75;color:#555;max-width:40ch}
+.reel-headline .reel-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+  background:var(--reel-ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:13px;
+}
+.reel-headline .reel-cta:hover{background:var(--reel-blue)}
+/* 轮播控制 */
+.reel-ctrl{
+  position:absolute;right:5vw;bottom:6vh;display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;color:#555;
+}
+.reel-ctrl button{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--reel-ink);
+  background:#fff;color:var(--reel-ink);cursor:pointer;font-size:18px;line-height:1;
+  transition:background .2s linear,color .2s linear;
+}
+.reel-ctrl button:hover{background:var(--reel-ink);color:#fff}
+.reel-ctrl .reel-idx{min-width:52px;text-align:center;color:var(--reel-ink)}
+.reel-hint{position:absolute;left:6vw;bottom:6vh;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#999}
+
+@media(prefers-reduced-motion:reduce){
+  .reel-loader{display:none}
+  .reel-chrome{opacity:1;pointer-events:auto}
+  .reel-skip{display:none}
+}
+@media(max-width:900px){
+  .reel-card{width:220px;height:150px;margin-left:-110px;margin-top:-75px}
+  .rp-t{font-size:16px}
+  .rp-n{font-size:8px}
+  .reel-headline{left:22px;right:22px;top:15vh;bottom:auto;transform:none;max-width:none}
+  .reel-headline h2{font-size:clamp(34px,9vw,56px)}
+  .reel-headline p{font-size:12.5px;max-width:100%}
+  .reel-header{left:22px;right:22px}
+  .reel-ctrl{right:22px;bottom:5vh}
+  .reel-hint{display:none}
+}
+@media(max-width:640px){
+  .reel-header nav{display:none}
+  .reel-skip{top:14px;right:18px;left:auto;transform:none}
+  .reel-headline{top:12vh;padding-top:18px;padding-bottom:18px}
+  .reel-headline h2{font-size:clamp(34px,8.4vw,44px)}
+  /* 卡片车轮下沉到文案下方，避免压住标题/CTA */
+  .reel-stage{inset:auto 0 11vh 0;height:44vh}
+  .reel-ctrl{bottom:3vh}
+}

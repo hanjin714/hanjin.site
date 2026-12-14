@@ -1,2 +1,10 @@
 node_modules/
 .build/
+.DS_Store
+**/.DS_Store
+v2/
+output/
+_legacy-cinematic/
+assets/live-whitepaper/
+assets/_backup_ai_avatar/
+assets/generated/

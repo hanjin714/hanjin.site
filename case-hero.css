@@ -1,0 +1,96 @@
+/* ============================================================
+   CASE HERO v2 · 案例页真人出镜增强层（后加载，覆盖 case.css）
+   目标：每个案例第一眼都看到「本人 + 现场」，可信度前置
+   ============================================================ */
+
+/* 头部改为左文案 / 右真人出镜卡两栏 */
+.case-hero{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,.34fr) !important;
+  grid-template-areas:
+    "kicker kicker"
+    "title  portrait"
+    "lead   portrait"
+    "facts  facts" !important;
+  column-gap:clamp(28px,4vw,64px) !important;
+  position:relative !important;
+}
+.case-kicker{grid-area:kicker !important}
+.case-hero h1{grid-area:title !important}
+.case-lead{grid-area:lead !important}
+.case-facts{grid-area:facts !important}
+
+/* 真人出镜卡：职业西装照 + 手写签名 + 身份，企业方一眼确认「这是本人」 */
+.case-portrait-card{
+  grid-area:portrait !important;
+  align-self:center !important;
+  position:relative !important;
+  margin:0 !important;
+}
+.case-portrait-card .case-pc-frame{
+  position:relative !important;
+  width:100% !important;
+  aspect-ratio:4/5 !important;
+  overflow:hidden !important;
+  border:1px solid var(--ink) !important;
+  background:var(--paper-2) !important;
+  box-shadow:0 26px 60px -34px rgba(22,21,18,.6) !important;
+}
+.case-portrait-card .case-pc-frame::after{
+  content:"" !important;position:absolute !important;inset:12px -12px -12px 12px !important;
+  border:1px solid var(--accent) !important;z-index:0 !important;pointer-events:none !important;
+}
+.case-portrait-card .case-pc-frame img{
+  position:relative !important;z-index:1 !important;display:block !important;
+  width:100% !important;height:100% !important;object-fit:cover !important;object-position:center 16% !important;
+  filter:sepia(.08) saturate(.94) contrast(1.03) !important;
+}
+.case-portrait-card figcaption{
+  display:flex !important;flex-direction:column !important;gap:2px !important;
+  margin-top:12px !important;font-family:var(--mono) !important;
+}
+.case-portrait-card figcaption b{font-size:12px !important;letter-spacing:.06em !important;color:var(--ink) !important}
+.case-portrait-card figcaption span{font-size:9px !important;letter-spacing:.12em !important;color:var(--accent-ink) !important}
+.case-portrait-card .case-pc-hand{font-family:var(--hand) !important;font-size:15px !important;color:var(--accent-ink) !important;letter-spacing:.04em !important;margin-top:2px !important}
+
+/* 可见性兜底：杜绝动画不推进导致照片空白 */
+.case-portrait-card,.case-portrait-card img{opacity:1 !important;animation:none !important;transform:none !important}
+
+/* 窄屏 / 移动端：人像卡移到标题下方，单列 */
+@media(max-width:900px){
+  .case-hero{
+    display:flex !important;flex-direction:column !important;
+    grid-template-columns:none !important;grid-template-areas:none !important;
+  }
+  .case-portrait-card{
+    order:2 !important;align-self:flex-start !important;
+    width:min(200px,52vw) !important;margin:20px 0 4px !important;
+  }
+  .case-portrait-card .case-pc-frame{aspect-ratio:4/4.6 !important}
+  /* 顶栏两栏、简介、事实表都限定在容器内，避免长行撑出视口（人像卡单独设定窄宽，不受此约束） */
+  .case-kicker,.case-lead,.case-facts{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+  .case-kicker{order:0}.case-hero h1{order:1}.case-lead{order:3}.case-facts{order:4}
+  /* 标题在窄屏可能单行过长（如「变成可持续的复购任务」），降字号 + 允许中文任意换行杜绝横向溢出 */
+  .case-hero h1{font-size:clamp(32px,9vw,44px)!important;line-height:1.18!important;overflow-wrap:anywhere;word-break:break-word;width:100%!important;min-width:0!important;max-width:100%!important;flex-shrink:1!important}
+}
+@media(max-width:420px){
+  .case-hero h1{font-size:clamp(30px,8.4vw,40px)!important}
+}
+/* ============================================================
+   全页横向溢出修复：SVG 流程图在移动端 min-width:680px 曾撑开 body，
+   导致顶部日期/正文被裁。严格把页面容器锁在视口宽度内。
+   ============================================================ */
+html,body{max-width:100%!important;overflow-x:hidden!important}
+.case-page{max-width:100%!important;overflow-x:hidden!important}
+.case-page main{max-width:100%!important;width:100%!important;box-sizing:border-box!important;overflow-x:hidden!important}
+.case-article{max-width:100%!important;overflow-x:clip!important}
+.case-diagram{max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:900px){
+  .case-page main{padding-left:18px!important;padding-right:18px!important}
+  .case-diagram{margin-left:0!important;margin-right:0!important}
+}
+
+@media print{
+  .case-portrait-card{display:block !important;width:150px !important}
+  html,body,.case-page,.case-page main,.case-article{overflow:visible!important;max-width:none!important}
+}

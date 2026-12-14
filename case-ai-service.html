@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24 小时 AI 客服与 RPA 线索承接 · 韩金案例</title>
+  <meta name="description" content="韩金负责流程设计、影刀 RPA、Python API 调用与 Coze 工作流，为宠物门店小红书、抖音与商品客服搭建 24 小时 AI 线索承接流程，日均处理约 300+ 条消息。">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://hanjin.site/case-ai-service.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hanjin.site/case-ai-service.html">
+  <meta property="og:title" content="24 小时 AI 客服与 RPA 线索承接 · 韩金案例">
+  <meta property="og:description" content="从多平台消息监听到 AI 回复与 RPA 自动回填：让高频咨询稳定响应，让销售专注情绪沟通与个性化推荐。">
+  <meta property="og:image" content="https://hanjin.site/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韩金 HAN JIN — 24 小时 AI 客服与 RPA 线索承接案例">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="24 小时 AI 客服与 RPA 线索承接 · 韩金案例">
+  <meta name="twitter:description" content="影刀 RPA、Python 与 Coze 组成自动承接链路，日均处理约 300+ 条用户消息，节省约 1 名全职客服人力。">
+  <meta name="twitter:image" content="https://hanjin.site/assets/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "让高频咨询先被接住，让销售回到真正的沟通",
+    "description": "韩金负责流程设计、RPA 节点、Python API 调用、Coze 工作流和上线维护，为宠物门店搭建 24 小时 AI 客服与 RPA 线索承接流程。",
+    "url": "https://hanjin.site/case-ai-service.html",
+    "image": "https://hanjin.site/assets/og-cover.jpg",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Person", "name": "韩金", "url": "https://hanjin.site/" },
+    "about": ["AI 客服", "影刀 RPA", "Coze Agent", "线索承接", "Python"]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161512'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23d4432f' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/NotoSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/NotoSansSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./case.css">
+  <link rel="stylesheet" href="./case-hero.css">
+  <link rel="stylesheet" href="./fab-avatar.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#case-main">跳到案例正文</a>
+  <header class="case-topbar">
+    <a class="case-brand" href="./index.html" aria-label="返回韩金作品集">HAN&nbsp;JIN<span>FDE · CASE 03</span></a>
+    <a class="case-back" href="./index.html#proj-03">← 返回项目集合</a>
+  </header>
+
+  <!-- 悬浮外链按钮：企业随时可展开身份卡与外部链接（与主站同款玻璃镜片） -->
+  <div class="fab" id="fab">
+    <div class="fab-links" id="fabLinks">
+      <div class="fab-face" aria-hidden="true">
+        <img src="./assets/avatar.jpg" alt="" width="480" height="480">
+        <span class="fab-face-txt"><b>韩金 HAN JIN</b><small>FDE · 企业 AI 转型顾问</small></span>
+      </div>
+      <a href="./index.html#projects"><span class="ico">↘</span>代表项目</a>
+      <a href="./index.html#public-work"><span class="ico">↘</span>公开作品</a>
+      <a href="./brands.html"><span class="ico">↘</span>合作实录 · 品牌与项目</a>
+      <a href="https://www.beilunjuzhen.cn" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span>悖论矩阵 · 企业 AI 官网</a>
+      <a href="https://github.com/hanjin714" target="_blank" rel="noopener noreferrer"><span class="ico">G</span>GitHub · 公开代码</a>
+      <a href="https://m.zhipin.com/mpa/v3/html/resume/portfolio?id=.hPL-D" target="_blank" rel="noopener noreferrer"><span class="ico">B</span>BOSS 直聘 · 在线简历</a>
+      <a href="mailto:han714jin@gmail.com"><span class="ico">✉</span>邮箱联系</a>
+    </div>
+    <button class="fab-btn" id="fabBtn" aria-label="展开 LINKS 外部链接" aria-expanded="false" aria-controls="fabLinks">
+      <img class="fab-avatar" src="./assets/avatar.jpg" alt="" width="44" height="44" aria-hidden="true">
+      <span class="fab-plus"></span><span class="fab-txt">LINKS</span>
+    </button>
+  </div>
+
+  <main id="case-main" tabindex="-1">
+    <article class="case-article">
+      <header class="case-hero">
+        <div class="case-kicker"><span>CASE STUDY 03</span><span>2025.04 上线 · 持续运行至年底</span></div>
+        <h1>让高频咨询<br>先被<span>稳定接住。</span></h1>
+        <p class="case-lead">面向小红书聚光投流、抖音直播和商品客服，用影刀 RPA、Python 与 Coze Agent 完成消息监听、AI 回复和自动回填，让线索不再因为直播、拍摄或多平台切换而漏接。</p>
+        <dl class="case-facts">
+          <div><dt>我的角色</dt><dd>项目负责人 / 自动化设计</dd></div>
+          <div><dt>负责环节</dt><dd>流程、RPA、Python API、Coze、话术、测试与维护</dd></div>
+          <div><dt>使用场景</dt><dd>小红书、抖音、直播与商品客服消息</dd></div>
+          <div><dt>运行结果</dt><dd>2025 年 4 月上线，持续运行至年底</dd></div>
+        </dl>
+        <figure class="case-portrait-card">
+          <div class="case-pc-frame"><img src="./assets/exec-portrait.webp" alt="韩金 HAN JIN 职业肖像 · FDE 与企业 AI 转型顾问" width="560" height="700" decoding="async"></div>
+          <figcaption><b>韩金 HAN JIN</b><span>FDE · 企业 AI 转型顾问</span><span class="case-pc-hand">现场亲手做，讲得清。</span></figcaption>
+        </figure>
+      </header>
+
+      <section class="case-metrics" aria-label="项目结果">
+        <div><b>24 小时</b><span>自动承接高频咨询</span></div>
+        <div><b>300+</b><span>日均处理用户消息</span></div>
+        <div><b>约 1 人</b><span>节省全职客服人力</span></div>
+        <div><b>多平台</b><span>消息监听与自动回填</span></div>
+      </section>
+      <p class="case-note">以上结果来自本人简历记录。日均处理量为约 300+ 条用户消息；本项目没有可核验的线索转化率、回复准确率或营收增量数据，因此不作额外推断。</p>
+
+      <section class="case-section" id="problem">
+        <div class="case-section-head"><span>01 / PROBLEM</span><h2>不是不会聊天，<br>而是消息接不过来。</h2></div>
+        <div class="case-copy-grid">
+          <p>门店通过小红书、抖音、直播和商品客服获取咨询，但平台对商家响应时效有要求。人工客服同时面对多个后台，直播、拍摄和门店工作又会挤占回复时间，漏回复与超时回复因此反复发生。</p>
+          <p>问题不只是“少一个客服”，而是线索承接缺少稳定的第一道响应。高频重复问题没有被标准化，复杂销售沟通又需要人工判断；如果直接让 AI 接管全部对话，并不符合宠物消费的信任建立过程。</p>
+        </div>
+        <div class="case-pain-grid">
+          <article><b>01</b><h3>多平台消息分散</h3><p>小红书、抖音与商品客服后台切换，消息容易淹没在直播和日常经营中。</p></article>
+          <article><b>02</b><h3>响应时效不稳定</h3><p>拍摄、直播或非工作时段无法及时回复，投流线索的承接连续性受到影响。</p></article>
+          <article><b>03</b><h3>销售判断不能外包</h3><p>宠物推荐、情绪沟通与个性化需求仍需要人工，不能把复杂成交完全交给模型。</p></article>
+        </div>
+      </section>
+
+      <section class="case-section case-system" id="system">
+        <div class="case-section-head"><span>02 / SYSTEM</span><h2>先完成自动响应，<br>再把深聊交给人。</h2></div>
+        <ol class="case-flow" aria-label="AI 客服与 RPA 业务流程">
+          <li><b>01</b><h3>监听后台消息</h3><p>影刀 RPA 检测平台页面、消息区域、输入框内容与页面元素，获取待处理咨询。</p></li>
+          <li><b>02</b><h3>生成引导回复</h3><p>Python 模块请求 Coze Agent / 工作流，根据标准化话术生成高频问题的回复建议。</p></li>
+          <li><b>03</b><h3>RPA 回填发送</h3><p>自动化流程把回复写回平台输入框并发送，完成从消息识别到响应的闭环。</p></li>
+          <li><b>04</b><h3>引导企微深聊</h3><p>先引导用户添加企业微信，再由人工承接个性化推荐、情绪沟通与成交判断。</p></li>
+        </ol>
+        <div class="case-role-grid">
+          <article class="case-role-card">
+            <span>AI + RPA VIEW</span><h3>系统负责</h3>
+            <ul><li>持续监听指定后台与页面状态</li><li>识别高频、重复的咨询内容</li><li>调用 Agent / 工作流生成标准回复</li><li>自动回填、发送并进入下一轮检测</li></ul>
+          </article>
+          <article class="case-role-card">
+            <span>HUMAN VIEW</span><h3>人工负责</h3>
+            <ul><li>宠物品种与个性化需求判断</li><li>情绪沟通、信任建立与复杂推荐</li><li>异常对话和未覆盖问题处理</li><li>企业微信内的深度跟进与成交</li></ul>
+          </article>
+        </div>
+        <figure class="case-diagram" tabindex="0" role="region" aria-label="AI 客服系统链路图，窄屏可横向滚动查看">
+          <figcaption>系统链路示意 · 非后台截图<span class="case-swipe">左右滑动查看完整流程 →</span></figcaption>
+          <svg viewBox="0 0 1100 430" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">从平台消息到人工深聊的自动承接链路</title>
+            <desc id="diagram-desc">影刀 RPA 监听小红书、抖音和商品客服消息，读取页面与输入框内容；Python 请求 Coze Agent 或工作流生成回复；RPA 将回复回填并发送；随后引导用户添加企业微信，由人工处理复杂沟通。</desc>
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b32f1d"/></marker></defs>
+            <g class="cd-box"><rect x="30" y="66" width="220" height="250" rx="18"/><text x="54" y="105" class="cd-title">平台消息</text><text x="54" y="148">小红书咨询</text><text x="54" y="184">抖音 / 直播</text><text x="54" y="220">商品客服</text><text x="54" y="256">页面元素检测</text></g>
+            <path d="M260 190 H320" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box cd-accent"><rect x="330" y="66" width="220" height="250" rx="18"/><text x="354" y="105" class="cd-title">生成回复</text><text x="354" y="148">Python API 模块</text><text x="354" y="184">Coze Agent</text><text x="354" y="220">Coze 工作流</text><text x="354" y="256">标准化引导话术</text></g>
+            <path d="M560 190 H620" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box"><rect x="630" y="66" width="220" height="250" rx="18"/><text x="654" y="105" class="cd-title">RPA 执行</text><text x="654" y="148">定位输入框</text><text x="654" y="184">回填回复</text><text x="654" y="220">自动发送</text><text x="654" y="256">继续检测消息</text></g>
+            <path d="M860 190 H920" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box"><rect x="930" y="66" width="140" height="250" rx="18"/><text x="952" y="105" class="cd-title">人工深聊</text><text x="952" y="148">引导企微</text><text x="952" y="184">个性推荐</text><text x="952" y="220">情绪沟通</text><text x="952" y="256">成交判断</text></g>
+            <path d="M740 326 C740 390 140 390 140 326" class="cd-return" marker-end="url(#arrow)"/>
+            <text x="440" y="388" text-anchor="middle" class="cd-caption">持续监听新消息；未覆盖的问题与复杂沟通转交人工处理</text>
+          </svg>
+        </figure>
+      </section>
+
+      <section class="case-section" id="delivery">
+        <div class="case-section-head"><span>03 / DELIVERY</span><h2>真正的工作量，<br>在页面细节与异常里。</h2></div>
+        <div class="case-timeline">
+          <div><b>01</b><h3>先拆场景与话术边界</h3><p>围绕聚光投流、抖音直播和商品客服咨询，区分高频重复问题、需要引导企微的问题，以及必须人工处理的复杂沟通。</p></div>
+          <div><b>02</b><h3>打通页面检测与 API 调用</h3><p>配置影刀 RPA 节点、页面元素检测和输入框内容读取，通过 Python 模块请求 Coze Agent / 工作流，把消息内容转成可发送的回复。</p></div>
+          <div><b>03</b><h3>测试回填、发送与连续运行</h3><p>联调消息监听、回复生成、输入框回填和发送环节，处理页面元素与流程稳定性问题，而不是只验证模型能否生成一段文字。</p></div>
+          <div><b>04</b><h3>上线维护并持续调整</h3><p>负责测试调试和上线后的流程、话术维护。流程于 2025 年 4 月上线并持续运行至年底，进入真实线索承接链路。</p></div>
+        </div>
+      </section>
+
+      <section class="case-section case-evidence" id="evidence">
+        <div class="case-section-head"><span>04 / FIELD NOTES</span><h2>回复的另一端，<br>是真实的到店与宠物。</h2></div>
+        <div class="case-photos">
+          <figure><img src="./assets/store-crowd.webp" alt="顾客在派星人门店活体舱墙前停留，线上咨询最终连接到真实到店消费" width="960" height="540" loading="lazy" decoding="async"><figcaption>门店真实客流 · 非客服后台截图</figcaption></figure>
+          <figure><img src="./assets/proj-grooming-room.webp" alt="派星人门店洗护服务区，宠物服务咨询需要结合真实门店能力回答" width="900" height="506" loading="lazy" decoding="async"><figcaption>洗护服务空间 · 咨询背后的业务现场</figcaption></figure>
+          <figure><img src="./assets/store-paixingren.webp" alt="派星人宠物门店内部与活体展示区，客服话术需要对应真实商品和服务" width="1280" height="720" loading="lazy" decoding="async"><figcaption>连锁门店现场 · 线上线索与线下服务相连</figcaption></figure>
+        </div>
+        <p class="case-note">由于项目材料与平台后台限制，本页不展示未经确认的聊天记录、后台截图或客户信息。以上均为门店真实现场，系统部分以链路示意说明。</p>
+      </section>
+
+      <section class="case-section case-outcome">
+        <div class="case-section-head"><span>05 / OUTCOME</span><h2>把响应速度稳住，<br>把人的时间还给销售。</h2></div>
+        <div class="case-copy-grid">
+          <p>流程上线后日均处理约 300+ 条用户消息，持续运行至年底，节省约 1 名全职客服人力。高频咨询由系统先承接，降低漏回复和超时回复风险，提升公域线索承接的稳定性。</p>
+          <p>更重要的是明确了自动化的边界：AI 不直接包办复杂销售，而是先完成标准化响应和企微引导；人工继续处理个性化推荐、情绪沟通与成交判断。这个分工让效率提升没有以牺牲宠物行业的信任为代价。</p>
+        </div>
+        <div class="case-boundary"><h3>不把“消息量”误写成“增长结果”</h3><p>现有材料能够证明运行时间、处理量级与人力节省，但不能证明回复准确率、线索转化率或营收增量。因此本页只陈述已核验事实，不用无法追溯的百分比包装效果。</p></div>
+      </section>
+
+      <aside class="case-cta" aria-labelledby="case-cta-title">
+        <figure class="case-cta-portrait"><img src="./assets/avatar.jpg" alt="韩金 HAN JIN" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <div class="case-cta-copy"><span>NEXT STEP / AI SERVICE</span><h2 id="case-cta-title">先理清哪些咨询该自动回复，哪些必须交给人。</h2><p>欢迎说明消息平台、日均咨询量和当前承接方式，一起判断 AI 客服与 RPA 是否适合你的业务。</p></div>
+        <div class="case-cta-actions"><a class="case-cta-primary" href="mailto:han714jin@gmail.com?subject=AI%20客服与%20RPA%20线索承接咨询&amp;body=韩金你好，我想咨询%20AI%20客服与%20RPA%20线索承接。%0A%0A消息平台：%0A日均咨询量：%0A目前的客服与企微承接方式：">聊聊客服承接场景<span aria-hidden="true">↗</span></a><a class="case-cta-secondary" href="./index.html#contact">查看合作方式与其他联系方式</a></div>
+      </aside>
+
+      <nav class="case-pager" aria-label="案例导航">
+        <a href="./index.html#proj-03">← 返回项目集合</a>
+        <a href="./case-pet-scrm.html">阅读宠物 SCRM 案例 →</a>
+        <a href="./index.html#contact">讨论类似业务 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="case-footer"><span>HAN JIN · AI PRODUCT / FDE</span><span>CASE 03 · AI SERVICE / RPA</span></footer>
+  <script src="./case-context.js" defer></script>
+</body>
+</html>

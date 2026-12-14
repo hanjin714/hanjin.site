@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>飞书 ERP/CRM 与合同协同中台 · 韩金案例</title>
+  <meta name="description" content="韩金基于飞书多维表格、审批、自建应用、字段捷径和 Coze 工作流，为 4 家宠物门店搭建客户、合同、活体调度、库存与销售跟进的协同数据底座，并打通电子合同签订、交付与归档。">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://hanjin.site/case-feishu-erp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hanjin.site/case-feishu-erp.html">
+  <meta property="og:title" content="飞书 ERP/CRM 与合同协同中台 · 韩金案例">
+  <meta property="og:description" content="把客户、合同、库存、活体调度和销售跟进从微信与纸质记录变成可查询、可协同、可追踪的数据资产。">
+  <meta property="og:image" content="https://hanjin.site/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="韩金 HAN JIN — 飞书 ERP/CRM 与合同协同中台案例">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="飞书 ERP/CRM 与合同协同中台 · 韩金案例">
+  <meta name="twitter:description" content="4 家宠物门店的数据结构化、审批与电子合同协同，为后续 AI 销售任务和经营看板打底。">
+  <meta name="twitter:image" content="https://hanjin.site/assets/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "让门店经营数据，不再散落在微信和纸里",
+    "description": "韩金负责飞书 ERP/CRM 与合同协同系统的业务流程、字段与数据表关系、审批、自建应用入口、电子合同和 Coze 工作流。",
+    "url": "https://hanjin.site/case-feishu-erp.html",
+    "image": "https://hanjin.site/assets/og-cover.jpg",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Person", "name": "韩金", "url": "https://hanjin.site/" },
+    "about": ["飞书多维表格", "ERP", "CRM", "合同协同", "电子签", "Coze"]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161512'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23d4432f' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/NotoSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/NotoSansSC-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./case.css">
+  <link rel="stylesheet" href="./case-hero.css">
+  <link rel="stylesheet" href="./fab-avatar.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#case-main">跳到案例正文</a>
+  <header class="case-topbar">
+    <a class="case-brand" href="./index.html" aria-label="返回韩金作品集">HAN&nbsp;JIN<span>FDE · CASE 06</span></a>
+    <a class="case-back" href="./index.html#proj-06">← 返回项目集合</a>
+  </header>
+
+  <!-- 悬浮外链按钮：企业随时可展开身份卡与外部链接（与主站同款玻璃镜片） -->
+  <div class="fab" id="fab">
+    <div class="fab-links" id="fabLinks">
+      <div class="fab-face" aria-hidden="true">
+        <img src="./assets/avatar.jpg" alt="" width="480" height="480">
+        <span class="fab-face-txt"><b>韩金 HAN JIN</b><small>FDE · 企业 AI 转型顾问</small></span>
+      </div>
+      <a href="./index.html#projects"><span class="ico">↘</span>代表项目</a>
+      <a href="./index.html#public-work"><span class="ico">↘</span>公开作品</a>
+      <a href="./brands.html"><span class="ico">↘</span>合作实录 · 品牌与项目</a>
+      <a href="https://www.beilunjuzhen.cn" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span>悖论矩阵 · 企业 AI 官网</a>
+      <a href="https://github.com/hanjin714" target="_blank" rel="noopener noreferrer"><span class="ico">G</span>GitHub · 公开代码</a>
+      <a href="https://m.zhipin.com/mpa/v3/html/resume/portfolio?id=.hPL-D" target="_blank" rel="noopener noreferrer"><span class="ico">B</span>BOSS 直聘 · 在线简历</a>
+      <a href="mailto:han714jin@gmail.com"><span class="ico">✉</span>邮箱联系</a>
+    </div>
+    <button class="fab-btn" id="fabBtn" aria-label="展开 LINKS 外部链接" aria-expanded="false" aria-controls="fabLinks">
+      <img class="fab-avatar" src="./assets/avatar.jpg" alt="" width="44" height="44" aria-hidden="true">
+      <span class="fab-plus"></span><span class="fab-txt">LINKS</span>
+    </button>
+  </div>
+
+  <main id="case-main" tabindex="-1">
+    <article class="case-article">
+      <header class="case-hero">
+        <div class="case-kicker"><span>CASE STUDY 06</span><span>2023.12 起 · 持续迭代</span></div>
+        <h1>让门店经营数据，<br>不再散落在<span>微信和纸里。</span></h1>
+        <p class="case-lead">基于飞书多维表格、审批、自建应用、字段捷径与 Coze 工作流，把客户、合同、活体调度、库存盘点和销售跟进放进同一套可查询、可协同、可追踪的经营底座。</p>
+        <dl class="case-facts">
+          <div><dt>我的角色</dt><dd>项目负责人 / 业务流程设计</dd></div>
+          <div><dt>负责环节</dt><dd>字段、表关系、审批、应用入口、工作流与数据结构化</dd></div>
+          <div><dt>业务范围</dt><dd>客户、合同、活体、库存、人员协作与销售跟进</dd></div>
+          <div><dt>协同范围</dt><dd>4 家连锁宠物门店及跨门店经营协作</dd></div>
+        </dl>
+        <figure class="case-portrait-card">
+          <div class="case-pc-frame"><img src="./assets/exec-portrait.webp" alt="韩金 HAN JIN 职业肖像 · FDE 与企业 AI 转型顾问" width="560" height="700" decoding="async"></div>
+          <figcaption><b>韩金 HAN JIN</b><span>FDE · 企业 AI 转型顾问</span><span class="case-pc-hand">现场亲手做，讲得清。</span></figcaption>
+        </figure>
+      </header>
+
+      <section class="case-metrics" aria-label="项目范围与结果">
+        <div><b>4 家</b><span>连锁门店协同</span></div>
+        <div><b>6 类</b><span>核心经营数据</span></div>
+        <div><b>电子签</b><span>合同签订与归档</span></div>
+        <div><b>飞书内</b><span>应用与任务入口</span></div>
+      </section>
+      <p class="case-note">“6 类”对应简历列出的客户信息、合同记录、活体调度、库存盘点、人员协作与销售跟进。现有材料未提供可核验的效率提升百分比、系统使用率或库存准确率，因此本页不填写这类数字。</p>
+
+      <section class="case-section" id="problem">
+        <div class="case-section-head"><span>01 / PROBLEM</span><h2>门店不是没有数据，<br>而是数据连不起来。</h2></div>
+        <div class="case-copy-grid">
+          <p>客户归属、宠物信息、合同、库存和活体调度散落在微信、纸质记录与个人经验里。单笔交易或许能靠当事人回忆找到，但跨门店协作、客户交接和老板经营查看就缺少统一依据。</p>
+          <p>后续要做 AI 销售任务和经营看板，也不能直接建立在混乱记录上。首先需要把业务对象、字段和表关系理清楚，让“谁的客户、哪份合同、哪只活体、库存多少、谁来跟进”可以被查询和追踪。</p>
+        </div>
+        <div class="case-pain-grid">
+          <article><b>01</b><h3>记录分散</h3><p>客户、合同、库存与跟进信息分布在不同聊天和纸质材料中，检索依赖熟悉业务的人。</p></article>
+          <article><b>02</b><h3>协作断点</h3><p>跨门店库存协同、活体调度和人员协作缺少统一状态，交接与进度追踪成本高。</p></article>
+          <article><b>03</b><h3>AI 缺少底座</h3><p>没有结构化客户、宠物、合同和任务数据，后续复购提醒与经营指标就难以稳定生成。</p></article>
+        </div>
+      </section>
+
+      <section class="case-section case-system" id="system">
+        <div class="case-section-head"><span>02 / SYSTEM</span><h2>先理顺业务对象，<br>再连接流程与入口。</h2></div>
+        <ol class="case-flow" aria-label="飞书协同中台建设路径">
+          <li><b>01</b><h3>结构化字段</h3><p>梳理客户、宠物、合同、库存、活体与跟进记录，明确字段含义、数据关系和维护责任。</p></li>
+          <li><b>02</b><h3>连接业务流程</h3><p>用审批、字段捷径与 Coze 工作流减少重复操作，让记录随合同、交付和协作推进。</p></li>
+          <li><b>03</b><h3>统一飞书入口</h3><p>通过自建应用承载业务入口，让销售与门店人员在熟悉的飞书环境中打开系统。</p></li>
+          <li><b>04</b><h3>沉淀经营基础</h3><p>为后续 AI SCRM、销售任务、复购建议和老板经营看板提供可查询的数据基础。</p></li>
+        </ol>
+        <div class="case-role-grid">
+          <article class="case-role-card">
+            <span>BOSS / OPERATIONS</span><h3>经营与协同视角</h3>
+            <ul><li>查看客户、合同与销售跟进记录</li><li>了解库存和活体调度进展</li><li>通过审批与协同流程追踪进度</li><li>为经营看板和后续 AI 应用沉淀数据</li></ul>
+          </article>
+          <article class="case-role-card">
+            <span>SALES / STORE TEAM</span><h3>销售与门店视角</h3>
+            <ul><li>维护客户、宠物与跟进信息</li><li>处理合同、电子签字确认与交付归档</li><li>协同库存盘点、活体调度和人员任务</li><li>从飞书自建应用进入业务系统</li></ul>
+          </article>
+        </div>
+        <figure class="case-diagram" tabindex="0" role="region" aria-label="飞书 ERP CRM 数据与流程关系图，窄屏可横向滚动查看">
+          <figcaption>协同关系示意 · 非后台截图<span class="case-swipe">左右滑动查看完整关系 →</span></figcaption>
+          <svg viewBox="0 0 1100 430" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">飞书数据、流程与业务入口的协同关系</title>
+            <desc id="diagram-desc">客户、宠物、合同、活体、库存和销售跟进数据进入多维表格，通过字段关系连接；审批、电子签、字段捷径和 Coze 工作流推动合同与协作流程；自建应用提供飞书入口，并为 AI SCRM、销售任务和经营看板提供数据基础。箭头表示业务关联与扩展方向，不代表所有模块实时双向同步。</desc>
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b32f1d"/></marker></defs>
+            <g class="cd-box"><rect x="30" y="58" width="250" height="270" rx="18"/><text x="54" y="98" class="cd-title">业务对象</text><text x="54" y="140">客户 / 宠物 / 跟进</text><text x="54" y="176">合同 / 电子签 / 交付</text><text x="54" y="212">库存 / 盘点</text><text x="54" y="248">活体调度 / 人员协作</text><text x="54" y="284" class="cd-caption">先明确字段与关系</text></g>
+            <path d="M290 190 H340" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box cd-accent"><rect x="350" y="58" width="220" height="270" rx="18"/><text x="374" y="98" class="cd-title">飞书多维表格</text><text x="374" y="140">数据表与字段</text><text x="374" y="176">记录关联</text><text x="374" y="212">查询与协同</text><text x="374" y="248">结构化沉淀</text></g>
+            <path d="M580 190 H630" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box"><rect x="640" y="58" width="210" height="270" rx="18"/><text x="664" y="98" class="cd-title">流程自动化</text><text x="664" y="140">审批流程</text><text x="664" y="176">字段捷径</text><text x="664" y="212">Coze 工作流</text><text x="664" y="248">电子合同闭环</text></g>
+            <path d="M860 190 H910" class="cd-arrow" marker-end="url(#arrow)"/>
+            <g class="cd-box"><rect x="920" y="58" width="150" height="270" rx="18"/><text x="942" y="98" class="cd-title">使用与扩展</text><text x="942" y="140">飞书应用入口</text><text x="942" y="176">销售任务</text><text x="942" y="212">AI SCRM</text><text x="942" y="248">经营看板</text></g>
+            <path d="M995 338 C995 392 155 392 155 338" class="cd-return" marker-end="url(#arrow)"/>
+            <text x="550" y="388" text-anchor="middle" class="cd-caption">跟进、合同与协作结果继续回写记录；本图表示协同关系，不宣称所有模块均为实时双向同步</text>
+          </svg>
+        </figure>
+      </section>
+
+      <section class="case-section" id="delivery">
+        <div class="case-section-head"><span>03 / DELIVERY</span><h2>从一张表开始，<br>逐步长成协同中台。</h2></div>
+        <div class="case-timeline">
+          <div><b>01</b><h3>梳理业务流程与字段</h3><p>从客户、合同、活体、库存和跟进等高频对象入手，明确记录内容、数据表关系与跨门店使用方式。</p></div>
+          <div><b>02</b><h3>配置表格、审批与自动化</h3><p>完成多维表格字段和关系设计、审批流程、字段捷径及 Coze 工作流，让信息不只被记录，也能进入协作流程。</p></div>
+          <div><b>03</b><h3>打通合同签订与归档</h3><p>结合电子签字确认，连接销售与客户的合同签订、交付和归档，减少合同散落在聊天和纸质材料中的情况。</p></div>
+          <div><b>04</b><h3>接入飞书并支持后续 AI</h3><p>搭建自建应用入口，并将 AI SCRM 接入飞书；持续完善数据结构，为销售任务、复购生成和经营查看打底。</p></div>
+        </div>
+      </section>
+
+      <section class="case-section case-evidence" id="evidence">
+        <div class="case-section-head"><span>04 / FIELD NOTES</span><h2>字段不是凭空设计，<br>来自每天的门店协作。</h2></div>
+        <div class="case-photos">
+          <figure><img src="./assets/proj-store-interior.webp" alt="派星人连锁门店内景，活体与用品分区经营，跨门店数据需要对应真实业务" width="900" height="506" loading="lazy" decoding="async"><figcaption>连锁门店经营现场 · 非系统界面截图</figcaption></figure>
+          <figure><img src="./assets/store-paixingren.webp" alt="门店活体展示与顾客咨询区域，客户、合同和活体调度需要保持关联" width="1280" height="720" loading="lazy" decoding="async"><figcaption>活体与客户咨询现场 · 数据对象的业务来源</figcaption></figure>
+          <figure><img src="./assets/store-crowd.webp" alt="顾客在门店活体舱墙前停留，销售跟进与合同记录围绕真实交易发生" width="960" height="540" loading="lazy" decoding="async"><figcaption>真实到店客流 · 销售与交付流程的起点</figcaption></figure>
+        </div>
+        <p class="case-note">由于未保留可公开的后台截图，且表格中可能包含客户与合同信息，本页不展示真实界面或数据。系统部分以对象和流程关系示意，门店照片仅用于说明业务场景。</p>
+      </section>
+
+      <section class="case-section case-outcome">
+        <div class="case-section-head"><span>05 / OUTCOME</span><h2>比“上线一个系统”<br>更重要的是数据可继续使用。</h2></div>
+        <div class="case-copy-grid">
+          <p>客户、合同、库存、活体调度与销售跟进从分散记录转向结构化管理，核心经营信息具备查询、协同和追踪基础。合同签订、交付与归档形成连续链路，跨门店协作和客户交接不再只依赖个人记忆。</p>
+          <p>这套底座也让后续 AI SCRM 不必从零开始：宠物档案、客户归属、合同与销售记录可以进入任务和经营视图。它的价值不是“表格本身”，而是让数据能够被销售、老板和后续 AI 流程持续使用。</p>
+        </div>
+        <div class="case-boundary"><h3>数字化不是一次交付就结束</h3><p>字段需要随业务变化维护，记录质量也依赖门店持续使用。现有材料没有提供长期使用率和效率增量，因此本页只说明已完成的流程与数据基础，不把“上线”夸大为所有管理问题已经消失。</p></div>
+      </section>
+
+      <aside class="case-cta" aria-labelledby="case-cta-title">
+        <figure class="case-cta-portrait"><img src="./assets/avatar.jpg" alt="韩金 HAN JIN" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <div class="case-cta-copy"><span>NEXT STEP / FEISHU CRM</span><h2 id="case-cta-title">先把客户、合同和跟进数据理顺，再接 AI。</h2><p>可以从现有表格、审批和跨门店协作断点聊起，先确定最小可用的数据底座与交付节点。</p></div>
+        <div class="case-cta-actions"><a class="case-cta-primary" href="mailto:han714jin@gmail.com?subject=飞书%20ERP%2FCRM%20协同中台咨询&amp;body=韩金你好，我想咨询飞书%20ERP%2FCRM%20与合同协同。%0A%0A团队与门店数量：%0A目前使用的表格或系统：%0A最需要打通的数据与流程：">聊聊飞书协同场景<span aria-hidden="true">↗</span></a><a class="case-cta-secondary" href="./index.html#contact">查看合作方式与其他联系方式</a></div>
+      </aside>
+
+      <nav class="case-pager" aria-label="案例导航">
+        <a href="./index.html#proj-06">← 返回项目集合</a>
+        <a href="./case-pet-scrm.html">阅读宠物 SCRM 案例 →</a>
+        <a href="./case-ai-service.html">阅读 AI 客服案例 →</a>
+        <a href="./index.html#contact">讨论类似业务 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="case-footer"><span>HAN JIN · AI PRODUCT / FDE</span><span>CASE 06 · FEISHU ERP / CRM</span></footer>
+  <script src="./case-context.js" defer></script>
+</body>
+</html>

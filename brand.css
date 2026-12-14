@@ -1,0 +1,71 @@
+/* ============================================================
+   AVI-STYLE BRAND PAGE · 忠实复刻 avivashishta.com/brands
+   天空 Hero + 大衬线标题 + 手机竖屏轮播 + 悬浮数据标签 + 线性动画
+   ============================================================ */
+
+/* 品牌页强调色：参考站 brands 用红下划线 */
+body.avi-page.brand-page{--avi-accent:#ef3b2d}
+.brand-page .avi-hero{background-color:#ef3b2d}
+.brand-page .avi-hero h1 .avi-ul::after{background:#ef3b2d}
+.brand-page .avi-nav a.avi-on{text-decoration-color:#ef3b2d}
+
+/* Hero 布局：左文案 / 右手机轮播 */
+.brand-page .avi-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+
+/* ---------- 手机轮播 ---------- */
+.avi-reel{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:440px}
+.avi-phone{
+  position:relative;width:min(300px,60%);aspect-ratio:9/17.5;
+  border-radius:34px;border:7px solid #141311;background:#000;overflow:hidden;
+  box-shadow:0 34px 70px -30px rgba(0,0,0,.7),inset 0 0 0 2px #333;
+}
+.avi-phone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:42%;height:18px;border-radius:0 0 12px 12px;background:#141311;z-index:5}
+.avi-reel-track{position:absolute;inset:0;transition:transform .6s cubic-bezier(.22,.9,.24,1)}
+.avi-reel-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s linear;display:flex;flex-direction:column}
+.avi-reel-slide.avi-active{opacity:1}
+.avi-reel-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+.avi-reel-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 20px;background:linear-gradient(transparent,rgba(10,10,10,.85));color:#fff;font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:.04em}
+.avi-reel-cap b{display:block;font-family:var(--display-en);font-size:17px;letter-spacing:-.01em;margin-bottom:3px}
+
+/* 悬浮数据标签（参考站 white stat chips） */
+.avi-floatstat{
+  position:absolute;background:#fff;border-radius:12px;padding:10px 14px;z-index:6;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.45);
+  font-family:var(--mono);opacity:0;transform:translateY(8px);
+  animation:aviFloatIn .7s linear forwards;
+}
+@keyframes aviFloatIn{to{opacity:1;transform:none}}
+.avi-floatstat span{display:block;font-size:8px;letter-spacing:.1em;color:#8b8982;text-transform:uppercase;white-space:nowrap}
+.avi-floatstat b{display:block;font-family:var(--display-en);font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:2px}
+.avi-fs-1{top:14%;left:-6%;animation-delay:.5s}
+.avi-fs-2{top:32%;right:-8%;animation-delay:.65s}
+.avi-fs-3{bottom:26%;left:-10%;animation-delay:.8s}
+.avi-fs-4{bottom:10%;right:-6%;animation-delay:.95s}
+.avi-floatstat.avi-hot b{color:#ef3b2d}
+
+/* 轮播控制 */
+.avi-reel-ctrl{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;
+  background:rgba(20,19,17,.82);color:#fff;border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:10px}
+.avi-reel-ctrl button{border:0;background:transparent;color:#fff;cursor:pointer;font-size:16px;line-height:1;padding:2px 6px;border-radius:50%;transition:background .2s linear}
+.avi-reel-ctrl button:hover{background:rgba(255,255,255,.2)}
+.avi-reel-ctrl .avi-rid{min-width:44px;text-align:center;letter-spacing:.06em}
+
+/* WORKED WITH 徽标条（品牌页专属，压在 Hero 底部） */
+.avi-brand-worked{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.avi-brand-worked .avi-kicker{color:rgba(255,255,255,.85)}
+.avi-mini-logos{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--display-en);font-size:15px;font-weight:600;letter-spacing:-.02em;color:#141311;
+  background:rgba(255,255,255,.9);border-radius:999px;padding:9px 16px}
+
+@media(max-width:1000px){
+  .brand-page .avi-hero{grid-template-columns:1fr}
+  .avi-reel{min-height:520px}
+  .avi-phone{width:min(300px,64%)}
+  .avi-fs-1{left:0}.avi-fs-2{right:0}.avi-fs-3{left:0}.avi-fs-4{right:0}
+}
+@media(max-width:640px){
+  .avi-floatstat{padding:7px 10px}
+  .avi-floatstat b{font-size:18px}
+  .avi-floatstat span{font-size:7px}
+  .avi-reel{min-height:480px}
+}
+@media(prefers-reduced-motion:reduce){.avi-floatstat{opacity:1;transform:none;animation:none}.avi-reel-slide{transition:none}}
