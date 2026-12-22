@@ -310,3 +310,394 @@
     document.addEventListener("mouseenter", function () { if (ready) root.classList.add("hc-ready"); });
   })();
 })();
+
+/* ============ 第二代交互：逐字揭示 / 速度感应跑马灯 / 3D 倾斜 / 对比滑杆 / 进度线 ============ */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var docEl = document.documentElement;
+
+  /* ---------- 1. 标题逐字揭示（保留无障碍名称） ---------- */
+  var splitEls = [].slice.call(document.querySelectorAll("[data-split]"));
+  if (splitEls.length) {
+    splitEls.forEach(function (el) {
+      el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+      var idx = 0;
+      var walk = function (node) {
+        [].slice.call(node.childNodes).forEach(function (child) {
+          if (child.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            child.nodeValue.split("").forEach(function (ch) {
+              if (!ch.trim()) { frag.appendChild(document.createTextNode(" ")); return; }
+              var outer = document.createElement("span");
+              outer.className = "sp-ch";
+              outer.setAttribute("aria-hidden", "true");
+              var inner = document.createElement("span");
+              inner.className = "sp-in";
+              inner.style.setProperty("--i", idx++);
+              inner.textContent = ch;
+              outer.appendChild(inner);
+              frag.appendChild(outer);
+            });
+            node.replaceChild(frag, child);
+          } else if (child.nodeType === 1 && child.tagName !== "BR") {
+            walk(child);
+          }
+        });
+      };
+      walk(el);
+    });
+    if (reduce || !("IntersectionObserver" in window)) {
+      splitEls.forEach(function (el) { el.classList.add("is-split"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("is-split"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
+      splitEls.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  /* ---------- 2. 速度感应跑马灯 + 顶部滚动进度线 ---------- */
+  var track = document.getElementById("vMarquee");
+  var setProgress = function () {
+    var max = docEl.scrollHeight - window.innerHeight;
+    docEl.style.setProperty("--scroll-p", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+  };
+  if (track && !reduce) {
+    track.innerHTML = track.innerHTML + track.innerHTML; // 复制一份用于无缝循环
+    var x = 0, dir = -1, vel = 0, half = 0;
+    var lastY = window.scrollY, lastT = performance.now();
+    var measure = function () { half = track.scrollWidth / 2; };
+    measure();
+    window.addEventListener("resize", measure);
+    (function loop(now) {
+      var dy = window.scrollY - lastY; lastY = window.scrollY;
+      var dt = Math.max(16, now - lastT); lastT = now;
+      vel += (dy / dt - vel) * 0.14;
+      if (vel > 0.02) dir = -1; else if (vel < -0.02) dir = 1;
+      var speed = 0.55 + Math.min(2.6, Math.abs(vel) * 1.5);
+      x += dir * speed * (dt / 16.7);
+      if (half > 0) { if (x <= -half) x += half; else if (x > 0) x -= half; }
+      track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      setProgress();
+      requestAnimationFrame(loop);
+    })(performance.now());
+  } else {
+    window.addEventListener("scroll", setProgress, { passive: true });
+    setProgress();
+  }
+
+  /* ---------- 3. 卡片 3D 倾斜 + 指针高光 ---------- */
+  if (fine && !reduce) {
+    [].slice.call(document.querySelectorAll("[data-tilt]")).forEach(function (card) {
+      var raf = 0;
+      var apply = function (e) {
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        card.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 7).toFixed(2) + "deg) rotateY(" +
+          ((px - 0.5) * 9).toFixed(2) + "deg) translate3d(0,-3px,0)";
+      };
+      card.addEventListener("pointerenter", function () {
+        if (card.classList.contains("avi-rise") && !card.classList.contains("avi-in")) return;
+        card.classList.add("is-tilt");
+      });
+      card.addEventListener("pointermove", function (e) {
+        if (!card.classList.contains("is-tilt")) return;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () { apply(e); });
+      });
+      card.addEventListener("pointerleave", function () {
+        cancelAnimationFrame(raf);
+        card.classList.remove("is-tilt");
+        card.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------- 4. 两种 FDE 对比：可拖拽分界线 ---------- */
+  var cmp = document.getElementById("cmp");
+  var bar = document.getElementById("cmpBar");
+  if (cmp && bar) {
+    var MIN = 28, MAX = 72, val = 50, dragging = false;
+    var set = function (v) {
+      val = Math.max(MIN, Math.min(MAX, v));
+      cmp.style.setProperty("--cmp", val.toFixed(2));
+      bar.setAttribute("aria-valuenow", String(Math.round(val)));
+    };
+    var fromX = function (clientX) {
+      var r = cmp.getBoundingClientRect();
+      if (r.width) set(((clientX - r.left) / r.width) * 100);
+    };
+    bar.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      bar.classList.add("is-drag");
+      if (bar.setPointerCapture) { try { bar.setPointerCapture(e.pointerId); } catch (err) {} }
+      e.preventDefault();
+    });
+    bar.addEventListener("pointermove", function (e) { if (dragging) fromX(e.clientX); });
+    var stop = function () { dragging = false; bar.classList.remove("is-drag"); };
+    bar.addEventListener("pointerup", stop);
+    bar.addEventListener("pointercancel", stop);
+    bar.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowLeft") { set(val - 4); e.preventDefault(); }
+      else if (k === "ArrowRight") { set(val + 4); e.preventDefault(); }
+      else if (k === "Home") { set(MIN); e.preventDefault(); }
+      else if (k === "End") { set(MAX); e.preventDefault(); }
+    });
+    set(50);
+  }
+})();
+
+/* ============ 第二代交互 II：经营链路刻度 / 滑动胶囊 / 磁吸按钮 ============ */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- 5. 经营链路：滚动进度线 + 当前环节 + 滑动胶囊 ---------- */
+  var wrap = document.getElementById("chainWrap");
+  if (wrap) {
+    var railWrap = document.getElementById("chainRailWrap");
+    var pill = document.getElementById("chainPill");
+    var items = [].slice.call(document.querySelectorAll("#chainRail li"));
+    var steps = [].slice.call(wrap.querySelectorAll(".chain-step"));
+    var active = -1, raf = 0;
+
+    var movePill = function (i) {
+      if (!pill || !items[i]) return;
+      pill.style.setProperty("--pill-y", items[i].offsetTop + "px");
+      pill.style.setProperty("--pill-h", items[i].offsetHeight + "px");
+    };
+    var setOn = function (i) {
+      if (i === active) return;
+      active = i;
+      items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); });
+      steps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+      movePill(i);
+    };
+    var update = function () {
+      raf = 0;
+      var vh = window.innerHeight, mid = vh * 0.5;
+      var r = wrap.getBoundingClientRect();
+      var p = r.height > 0 ? (mid - r.top) / r.height : 0;
+      p = Math.max(0, Math.min(1, p));
+      if (railWrap) railWrap.style.setProperty("--chain-p", p.toFixed(4));
+
+      var best = 0, bestD = Infinity;
+      steps.forEach(function (s, k) {
+        var b = s.getBoundingClientRect();
+        var d = (b.top <= mid && b.bottom >= mid) ? -1 : Math.min(Math.abs(b.top - mid), Math.abs(b.bottom - mid));
+        if (d < bestD) { bestD = d; best = k; }
+      });
+      setOn(best);
+    };
+    var onScroll = function () { if (!raf) raf = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+    var refresh = function () { active = -1; update(); };
+    window.addEventListener("load", refresh);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(refresh); }
+    items.forEach(function (li, k) {
+      var a = li.querySelector("a");
+      if (a) a.addEventListener("click", function () { setOn(k); });
+    });
+  }
+
+  /* ---------- 6. 磁吸按钮 ---------- */
+  if (fine && !reduce) {
+    [].slice.call(document.querySelectorAll("[data-magnet]")).forEach(function (el) {
+      var mraf = 0;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width) return;
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.26;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.34;
+        cancelAnimationFrame(mraf);
+        mraf = requestAnimationFrame(function () {
+          el.classList.add("is-magnet");
+          el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+        });
+      });
+      el.addEventListener("pointerleave", function () {
+        cancelAnimationFrame(mraf);
+        el.classList.remove("is-magnet");
+        el.style.transform = "";
+      });
+    });
+  }
+})();
+
+/* ============ 第二代交互 III：滚动逐词点亮 ============ */
+(function () {
+  "use strict";
+  var el = document.querySelector("[data-scrub]");
+  if (!el) return;
+  var sec = el.closest(".scrub") || el.parentNode;
+
+  var raw = (el.textContent || "").replace(/\s+/g, " ").trim();
+  var tokens = raw.match(/[A-Za-z0-9+]+|\s+|[^\sA-Za-z0-9+]/g) || [];
+  var isPunct = /^[\s，。、；：？！—…（）《》「」『』,.;:?!"'()\-]+$/;
+  var words = [];
+  tokens.forEach(function (t) {
+    if (words.length && isPunct.test(t)) { words[words.length - 1] += t; return; }
+    words.push(t);
+  });
+
+  el.textContent = "";
+  el.style.setProperty("--n", words.length);
+  words.forEach(function (w, i) {
+    var s = document.createElement("span");
+    s.className = "sc-w";
+    s.style.setProperty("--i", i);
+    s.textContent = w;
+    el.appendChild(s);
+  });
+
+  var raf = 0;
+  var update = function () {
+    raf = 0;
+    var vh = window.innerHeight;
+    var r = sec.getBoundingClientRect();
+    var span = r.height - vh * 0.74;
+    var p = span > 0 ? (vh * 0.26 - r.top) / span : 1;
+    el.style.setProperty("--scrub-p", Math.max(0, Math.min(1, p)).toFixed(4));
+  };
+  var onScroll = function () { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
+/* ============ 第二代交互 IV：全渠道分段控制器 ============ */
+(function () {
+  "use strict";
+  var wrap = document.getElementById("omni");
+  if (!wrap) return;
+  var tabs = [].slice.call(wrap.querySelectorAll(".omni-tab"));
+  var panels = [].slice.call(wrap.querySelectorAll(".omni-panel"));
+  var pill = document.getElementById("omniPill");
+  if (!tabs.length || panels.length !== tabs.length) return;
+
+  panels.forEach(function (p) { p.removeAttribute("hidden"); });
+
+  var cur = 0;
+  var place = function () {
+    var t = tabs[cur];
+    if (!t || !pill) return;
+    pill.style.setProperty("--pill-x", t.offsetLeft + "px");
+    pill.style.setProperty("--pill-w", t.offsetWidth + "px");
+  };
+  var set = function (i, focus) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      var on = k === cur;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p, k) { p.classList.toggle("is-on", k === cur); });
+    place();
+    if (focus) tabs[cur].focus();
+  };
+
+  tabs.forEach(function (t, k) {
+    t.addEventListener("click", function () { set(k); });
+    t.addEventListener("keydown", function (e) {
+      var key = e.key;
+      if (key === "ArrowRight" || key === "ArrowDown") { e.preventDefault(); set(cur + 1, true); }
+      else if (key === "ArrowLeft" || key === "ArrowUp") { e.preventDefault(); set(cur - 1, true); }
+      else if (key === "Home") { e.preventDefault(); set(0, true); }
+      else if (key === "End") { e.preventDefault(); set(tabs.length - 1, true); }
+    });
+  });
+  window.addEventListener("resize", place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  set(0);
+})();
+
+/* ============ 第二代交互 V：立项五问粘性堆叠 ============ */
+(function () {
+  "use strict";
+  var list = document.getElementById("judgeList");
+  if (!list) return;
+  var cards = [].slice.call(list.querySelectorAll(".judge-card"));
+  if (!cards.length) return;
+
+  var raf = 0;
+  var update = function () {
+    raf = 0;
+    var vh = window.innerHeight, on = 0;
+    var rects = cards.map(function (c) { return c.getBoundingClientRect(); });
+    cards.forEach(function (c, i) {
+      var r = rects[i], t = 0;
+      if (rects[i + 1]) {
+        t = (r.bottom - rects[i + 1].top) / (r.height || 1);
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+      }
+      c.style.setProperty("--jd-s", (1 - 0.06 * t).toFixed(4));
+      c.style.setProperty("--jd-o", (1 - 0.5 * t).toFixed(4));
+      if (r.top <= vh * 0.45) on = i;
+    });
+    cards.forEach(function (c, i) { c.classList.toggle("is-on", i === on); });
+  };
+  var onScroll = function () { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
+/* ============ 第二代交互 VI：指针距离驱动可变字重 ============ */
+(function () {
+  "use strict";
+  var el = document.querySelector("[data-vwave]");
+  if (!el) return;
+  var mq = window.matchMedia ? window.matchMedia.bind(window) : null;
+  if (mq && mq("(prefers-reduced-motion: reduce)").matches) return;
+  if (mq && !mq("(pointer: fine)").matches) return;
+
+  var text = (el.textContent || "").trim();
+  el.textContent = "";
+  var spans = [];
+  for (var i = 0; i < text.length; i++) {
+    var s = document.createElement("span");
+    s.className = "vw-ch";
+    s.textContent = text[i];
+    el.appendChild(s);
+    spans.push(s);
+  }
+
+  var R = 260, raf = 0, px = 0, py = 0;
+  var apply = function () {
+    raf = 0;
+    for (var k = 0; k < spans.length; k++) {
+      var r = spans[k].getBoundingClientRect();
+      var dx = px - (r.left + r.width / 2);
+      var dy = py - (r.top + r.height / 2);
+      var f = 1 - Math.min(1, Math.sqrt(dx * dx + dy * dy) / R);
+      spans[k].style.setProperty("--w", Math.round(500 + 400 * f));
+      spans[k].style.setProperty("--ty", (-3 * f).toFixed(2) + "px");
+    }
+  };
+  var move = function (e) {
+    px = e.clientX; py = e.clientY;
+    if (!raf) raf = requestAnimationFrame(apply);
+  };
+  var leave = function () {
+    for (var k = 0; k < spans.length; k++) {
+      spans[k].style.setProperty("--w", 500);
+      spans[k].style.setProperty("--ty", "0px");
+    }
+  };
+  var sec = el.closest(".avi-end") || el;
+  sec.addEventListener("pointermove", move);
+  sec.addEventListener("pointerleave", leave);
+})();
