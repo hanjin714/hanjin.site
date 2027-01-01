@@ -14,21 +14,21 @@
   // ---- 数据：图片卡 + 信息卡混合，每张都定位到同页具体案例 / 区块 ----
   // plate = 纯文字信息卡（不是照片，避免整圈都是宠物店现场）；target = 页内锚点。
   var REELS = [
-    { img: "store-crowd.webp",         title: "门店现场",     cap: "点击定位 · CASE 01 宠物 SCRM", target: "#case-pet-scrm" },
+    { img: "store-crowd.webp",         title: "门店现场",     cap: "点击定位 · CASE 02 宠物 SCRM", target: "#case-pet-scrm" },
     { img: "exec-portrait.webp",       title: "出镜主讲",     cap: "点击定位 · LEARN 合作实录", target: "#learn" },
-    { plate: { k: "CASE 01", t: "宠物 SCRM\n与复购增长", n: "200+ 会员 · 唤醒约 70% · 月营收约 +30%" }, title: "复购闭环", cap: "点击定位 · CASE 01", target: "#case-pet-scrm" },
-    { img: "store-kitten.webp",        title: "门店日常",     cap: "点击定位 · CASE 02 AI 客服", target: "#case-ai-service" },
-    { plate: { k: "CASE 02", t: "24 小时 AI 客服\n与 RPA", n: "影刀 RPA · Coze Agent · 日均 300+ 消息" }, title: "AI 客服", cap: "点击定位 · CASE 02", target: "#case-ai-service" },
-    { img: "proj-store-interior.webp", title: "连锁内景",     cap: "点击定位 · CASE 03 飞书协同", target: "#case-feishu-erp" },
-    { plate: { k: "CASE 03", t: "飞书 ERP / CRM\n与合同协同", n: "客户 · 合同 · 库存 · 活体调度" }, title: "协同中台", cap: "点击定位 · CASE 03", target: "#case-feishu-erp" },
-    { img: "store-catwall-2.webp",     title: "门店实拍",     cap: "悖论矩阵 · 企业 AI 官网", external: "https://www.beilunjuzhen.cn" },
-    { plate: { k: "CASE 04", t: "AI 招聘\n与 HR 接管", n: "筛选 · 人选分析 · 主动沟通 · 人工判断" }, title: "AI 招聘", cap: "点击定位 · CASE 04", target: "#case-ai-recruiting" },
+    { plate: { k: "CASE 02", t: "宠物 SCRM\n与复购增长", n: "4 家店 · 200+ 已成交会员" }, title: "复购闭环", cap: "点击定位 · CASE 02", target: "#case-pet-scrm" },
+    { img: "store-kitten.webp",        title: "门店日常",     cap: "点击定位 · CASE 08 AI 客服", target: "#case-ai-service" },
+    { plate: { k: "CASE 08", t: "多平台 AI 客服\n与 RPA", n: "影刀 RPA · Coze Agent · 人工接手" }, title: "AI 客服", cap: "点击定位 · CASE 08", target: "#case-ai-service" },
+    { img: "proj-store-interior.webp", title: "连锁内景",     cap: "点击定位 · CASE 09 飞书协同", target: "#case-feishu-erp" },
+    { plate: { k: "CASE 09", t: "飞书 ERP / CRM\n与合同协同", n: "客户 · 合同 · 库存 · 活体调度" }, title: "协同中台", cap: "点击定位 · CASE 09", target: "#case-feishu-erp" },
+    { plate: { k: "CASE 01", t: "美团闪购\n四端联调", n: "微信 · 飞书 · AI · 商家后台" }, title: "商品上架", cap: "点击定位 · CASE 01", target: "#case-meituan-harness" },
+    { plate: { k: "CASE 10", t: "AI 招聘\n与 HR 接管", n: "筛选 · 人选分析 · 主动沟通 · 人工判断" }, title: "AI 招聘", cap: "点击定位 · CASE 10", target: "#case-ai-recruiting" },
     { img: "speaking/talk-04.webp",    title: "现场分享",     cap: "点击定位 · LEARN 火山引擎社区", target: "#learn" },
-    { plate: { k: "CASE 05", t: "招商线索\n通话转写闭环", n: "录音 · 有效性 · 转写 · 回写 · 异常追踪" }, title: "线索闭环", cap: "点击定位 · CASE 05", target: "#case-lead-routing" },
-    { img: "hero-store.webp",          title: "AI 团播",      cap: "点击定位 · CASE 09 宠物 AI 团播", target: "#case-pet-live" },
-    { plate: { k: "CASE 06", t: "补货流程\n工程化", n: "Python · RPA · T+2 订货 · 新旧策略对照" }, title: "补货流程", cap: "点击定位 · CASE 06", target: "#case-replenishment" },
-    { img: "work-hex.webp",            title: "公开作品",     cap: "点击定位 · CASES 全部案例", target: "#cases" },
-    { plate: { k: "CASE 07", t: "来的网 AI\n一键图文", n: "img2 图像生成 · 图文创作 · 30 天用户破万" }, title: "独立产品", cap: "点击定位 · CASE 07", target: "#case-laide-ai" },
+    { plate: { k: "CASE 06", t: "招商线索\n通话转写闭环", n: "录音 · 有效性 · 转写 · 回写 · 异常追踪" }, title: "线索闭环", cap: "点击定位 · CASE 06", target: "#case-lead-routing" },
+    { img: "hero-store.webp",          title: "AI 团播",      cap: "点击定位 · CASE 12 宠物 AI 团播", target: "#case-pet-live" },
+    { plate: { k: "CASE 07", t: "补货流程\n工程化", n: "Python · RPA · T+2 订货 · 新旧策略对照" }, title: "补货流程", cap: "点击定位 · CASE 07", target: "#case-replenishment" },
+    { img: "speaking/talk-03.webp",   title: "技术分享", cap: "点击定位 · 社区与培训", target: "#stack-title" },
+    { plate: { k: "CASE 03", t: "飞书 AI\n字段捷径", n: "批量生图 · 图生视频 · 按行回填" }, title: "批量生成", cap: "点击定位 · CASE 03", target: "#case-feishu-fields" },
     { img: "avatar.jpg",               title: "韩金 HAN JIN", cap: "点击定位 · CONTACT 直接联系", target: "#contact" }
   ];
 

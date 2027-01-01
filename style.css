@@ -2,7 +2,9 @@
 /* 开源字体（OFL）全部本地化，零外部依赖；均已按全站实际字符子集化为 woff2，可变字体保留字重轴 */
 /* 首屏关键 7 款在此声明；Orbitron（仅用于屏外 trustbar/proj-idx/edge-num）与 Ma Shan Zheng / ZCOOL QingKe HuangYou / ZCOOL KuaiLe 四款非首屏字体改由 app.js 用 Font Loading API 懒加载，避免与 LCP 抢首屏带宽 */
 @font-face{font-family:"Noto Sans SC";src:url("./assets/fonts/NotoSansSC-VF.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("./assets/fonts/NotoSansSC-extra.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+4EEC,U+4F11,U+5254,U+5356,U+5357,U+5986,U+5999,U+5FD9,U+6015,U+60EF,U+6263,U+6284,U+62E5,U+62EC,U+65EC,U+6628,U+665A,U+6DB5,U+6E56,U+7070,U+74F7,U+788C,U+7968,U+7A97,U+7ADF,U+8C46,U+8F85,U+9080,U+949F,U+94F6,U+9676,U+9C9C}
 @font-face{font-family:"Noto Serif SC";src:url("./assets/fonts/NotoSerifSC-VF.woff2") format("woff2-variations");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("./assets/fonts/NotoSerifSC-extra.woff2") format("woff2-variations");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+4EEC,U+4F11,U+5254,U+5356,U+5357,U+5986,U+5999,U+5FD9,U+6015,U+60EF,U+6263,U+6284,U+62E5,U+62EC,U+65EC,U+6628,U+665A,U+6DB5,U+6E56,U+7070,U+74F7,U+788C,U+7968,U+7A97,U+7ADF,U+8C46,U+8F85,U+9080,U+949F,U+94F6,U+9676,U+9C9C}
 @font-face{font-family:"Inter";src:url("./assets/fonts/Inter-VF.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("./assets/fonts/PlayfairDisplay-VF.woff2") format("woff2-variations");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("./assets/fonts/JetBrainsMono-VF.woff2") format("woff2-variations");font-weight:100 800;font-style:normal;font-display:swap}

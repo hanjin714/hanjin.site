@@ -43,12 +43,16 @@
     }
     step(start);
   }
+  function navOffset() {
+    var nav = document.querySelector(".avi-nav");
+    return Math.max(88, (nav ? nav.offsetHeight : 0) + 18);
+  }
   function scrollToTarget(hash, updateUrl, opts) {
     if (!hash || hash.charAt(0) !== "#") return;
     var target = document.querySelector(hash);
     if (!target) return;
     opts = opts || {};
-    var top = target.getBoundingClientRect().top + window.pageYOffset - 88 + (opts.offset || 0);
+    var top = target.getBoundingClientRect().top + window.pageYOffset - navOffset() + (opts.offset || 0);
     animateScrollToY(Math.max(0, top), opts.duration || 900);
     if (updateUrl && history.replaceState) history.replaceState(null, "", hash);
     try { target.focus({ preventScroll: true }); } catch (e) {}
@@ -193,7 +197,7 @@
     var html = document.documentElement;
     var previous = html.style.scrollBehavior;
     html.style.scrollBehavior = "auto";
-    var top = target.getBoundingClientRect().top + window.pageYOffset - 88;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - navOffset();
     window.scrollTo(0, Math.max(0, top));
     html.style.scrollBehavior = previous;
   }
@@ -225,16 +229,23 @@
     return true;
   }
 
-  [].slice.call(document.querySelectorAll("[data-case]")).forEach(function (link) {
+  // Case links share the same open-and-focus behavior as direct URLs.
+  document.querySelectorAll('main a[href^="#case-"], main [data-case], .fab a[href^="#case-"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
-      var id = link.getAttribute("data-case");
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var id = link.getAttribute("data-case") || link.hash.slice(1);
       if (!openCase(id, true)) return;
       e.preventDefault();
-      setTimeout(function () {
-        var target = document.getElementById(id);
-        if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      }, 30);
+      scrollToTarget("#" + id, true);
+      document.getElementById(id).querySelector("summary").focus({preventScroll:true});
     });
+  });
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (!id || !document.getElementById(id)) return;
+    if (/^case-[a-z0-9-]+$/.test(id)) openCase(id, true);
+    if (!body.classList.contains("intro-done")) closeIntro(null, true);
+    jumpToId(id);
   });
 
   /* ---------- 直链案例 hash 时自动展开 ---------- */
@@ -250,7 +261,18 @@
   if (!jumpId && location.hash) jumpId = decodeURIComponent(location.hash.slice(1));
   if (jumpId && params.get("intro") !== "1") {
     closeIntro(null, true);
-    setTimeout(function () { jumpToId(jumpId); }, 80);
+    // Let the title reveal and local fonts settle before locating a shared case.
+    var initialHash = location.hash;
+    var moved = false;
+    function cancelJump() { moved = true; }
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (name) {
+      window.addEventListener(name, cancelJump, {once:true, passive:true});
+    });
+    function alignJump() {
+      if (!moved && location.hash === initialHash) jumpToId(jumpId);
+    }
+    setTimeout(alignJump, 80);
+    if (document.fonts) document.fonts.ready.then(alignJump);
   }
 
   /* ---------- 自定义光标：双层 lerp 跟随 + 参考站式 data-cursor 标签 ----------
